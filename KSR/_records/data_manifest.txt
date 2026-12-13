@@ -17,3 +17,4 @@ SOFTWARE
   openpyxl 3.1.5
   matplotlib 3.10.6
   R: Rscript not found on PATH (FileNotFoundError); record the R and HonestDiD versions by hand
+  R version 4.6.0 (2026-04-24 ucrt); HonestDiD 0.2.8 (reported by the author from the R console, 2026-12-12; added by hand)
