@@ -1,0 +1,32 @@
+ksr_13_catchup_tests.py  grouping uspc_class  input E:\Storage\Google Drive\Dissertation\KSR\ksr_app_level.csv
+units: 303 more exposed, 132 less exposed; 2000 bootstrap draws resampling units within group; seed 20261211
+GATE disposed applications 2002Q2 to 2010Q2: 1212103 against 1212103: PASS
+series, more exposed: 0.787 0.788 0.771 0.768 0.743 0.711 0.689 0.657 0.635 0.622 0.596 0.603 0.607 0.613 0.626 0.644 0.666 0.667 0.677
+series, less exposed: 0.713 0.698 0.662 0.645 0.616 0.589 0.564 0.548 0.537 0.521 0.530 0.531 0.546 0.554 0.563 0.566 0.595 0.599 0.616
+
+A. DECLINE FROM 2001H1 TO THE GROUP'S OWN LOWEST HALF-YEAR
+  more exposed  +0.1914   95% interval [+0.1720, +0.2126]
+  less exposed  +0.1916   95% interval [+0.1622, +0.2186]
+  difference    -0.0001   95% interval [-0.0348, +0.0369]
+
+B. LAG AT WHICH THE EXPOSED SERIES BEST MATCHES THE COMPARISON SERIES
+  lag in half-years   sd of the gap   share of draws choosing this lag
+  0                   0.0249          0.018
+  1                   0.0122          0.500
+  2                   0.0124          0.444
+  3                   0.0263          0.038
+  4                   0.0415          0.000
+  5                   0.0568          0.000
+  6                   0.0704          0.000
+  point estimate of the lag: 1 half-years; share of draws with lag of at least 1: 0.983; at least 4: 0.000
+
+C. MEAN HALF-YEAR CHANGE, COHORTS BEFORE EXPOSURE (2002H2 TO 2004H1) AND AS EXPOSURE RISES (2004H1 TO 2006H1)
+  more exposed  before -0.0265 [-0.0306, -0.0228]   rising -0.0232 [-0.0266, -0.0200]   rising minus before +0.0032 [-0.0021, +0.0087]
+  less exposed  before -0.0270 [-0.0358, -0.0191]   rising -0.0084 [-0.0123, -0.0045]   rising minus before +0.0187 [+0.0121, +0.0264]
+  An effect of KSR predicts a negative 'rising minus before' for the more exposed arts.
+
+D. LOWEST HALF-YEAR
+  more exposed: 2006H1; less exposed: 2005H2
+  share of draws in which the less exposed arts are lowest no later than the more exposed: 0.965
+  more exposed  2006H1 0.94  2006H2 0.05
+  less exposed  2005H2 0.95  2006H1 0.01  2006H2 0.04

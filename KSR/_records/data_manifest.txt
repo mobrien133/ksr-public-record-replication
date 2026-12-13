@@ -1,0 +1,19 @@
+ksr_00_data_manifest.py  written 2026-12-12T18:51:48
+
+INPUT FILES (name; bytes; modified; SHA-256)
+  2001-2010-patent-filewrapper-full-json-20260614.zip; 19676704676; 2026-06-20; 05ff6fe8a3d70e3cd1a863f9ee41da086449a13bb06de5512184f3dac82bcb72
+  2011-2020-patent-filewrapper-full-json-20260614.zip; 30116472259; 2026-06-20; 997d85718b6154ff2812e5310d18226e23065163b226b47c1f6b4930542eb24b
+  2021-2026-patent-filewrapper-full-json-20260614.zip; 14090122488; 2026-06-22; 4c9986d318d9f910857c89622fcd57d9fb3475f34aff234712139cebaec96c3c
+  ksr_app_level.csv; 2129300379; 2026-06-23; c6d190608fd4257d53205572e5bad694a895e66a0785afc96e4cfa4826a34380
+
+panel data rows: 10487446, against 10487446 expected: GATE PASS
+
+SOFTWARE
+  python 3.13.3
+  numpy 2.2.5
+  pandas 2.2.3
+  pyfixest 0.50.1
+  ijson 3.5.0
+  openpyxl 3.1.5
+  matplotlib 3.10.6
+  R: Rscript not found on PATH (FileNotFoundError); record the R and HonestDiD versions by hand

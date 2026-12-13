@@ -1,0 +1,49 @@
+# record written by ksr_07_logged_reruns.py
+# command: C:\Users\mobri\AppData\Local\Programs\Python\Python313\python.exe E:\Github\Dissertation\dissertation\submission\Archive\ksr_pass4_dose_test.py --in-csv "E:\Storage\Google Drive\Dissertation\KSR\ksr_app_level.csv"
+# started: 2026-11-28T21:33:40
+# python: 3.13.3   pyfixest: 0.50.1
+# script: E:\Github\Dissertation\dissertation\submission\Archive\ksr_pass4_dose_test.py
+# script bytes: 12885   modified: 2026-11-20T12:56:20
+# ----------------------------------------------------------------------
+pass 1 of 2: class tier maps under both definitions ...
+  ... 1 chunk(s)  ... 2 chunk(s)  ... 3 chunk(s)  ... 4 chunk(s)  ... 5 chunk(s)  ... 6 chunk(s)  ... 7 chunk(s)  ... 8 chunk(s)  ... 9 chunk(s)  ... 10 chunk(s)  ... 11 chunk(s)                                        pass 2 of 2: accumulating cells ...
+  ... 1 chunk(s)  ... 2 chunk(s)  ... 3 chunk(s)  ... 4 chunk(s)  ... 5 chunk(s)  ... 6 chunk(s)  ... 7 chunk(s)  ... 8 chunk(s)  ... 9 chunk(s)  ... 10 chunk(s)  ... 11 chunk(s)                                        
+==============================================================================
+CROSS-CHECKS
+==============================================================================
+  core + control applications : 6,801,157   manuscript apps=: 3,667,653
+  core classes    :  310   manuscript: 311
+  control classes :  108   manuscript: 133
+  ring classes    :   39   (the aggregate treated set minus the core)
+  relative difference : 85.44%
+  VERDICT: does NOT match. Report this, not the test.
+
+==============================================================================
+PASS 4 TEST: does the core effect differ from the ring effect?
+==============================================================================
+  core and ring are DISJOINT and share one control group and one
+  specification, so the contrast needs no independence assumption.
+
+C:\Users\mobri\AppData\Local\Programs\Python\Python313\Lib\site-packages\cupy\_environment.py:215: UserWarning: CUDA path could not be detected. Set CUDA_PATH environment variable if CuPy fails to load.
+  warnings.warn(
+C:\Users\mobri\AppData\Local\Programs\Python\Python313\Lib\site-packages\pyfixest\estimation\formula\model_matrix.py:149: UserWarning: 16 singleton fixed effect(s) dropped from the model.
+  warnings.warn(
+  allowance
+    core effect (clean band) : +0.0101  (se 0.0132)
+    ring effect (clean band) : +0.0138  (se 0.0158)
+    difference core - ring   : -0.0037  (se 0.0130)  p = 0.7787
+    covariance term          : +0.000127
+
+C:\Users\mobri\AppData\Local\Programs\Python\Python313\Lib\site-packages\pyfixest\estimation\formula\model_matrix.py:149: UserWarning: 16 singleton fixed effect(s) dropped from the model.
+  warnings.warn(
+  log pendency
+    core effect (clean band) : +0.0171  (se 0.0250)
+    ring effect (clean band) : +0.0082  (se 0.0287)
+    difference core - ring   : +0.0089  (se 0.0254)  p = 0.7255
+    covariance term          : +0.000401
+
+  A negative difference on allowance and a positive one on pendency
+  means the effect is larger where the standard binds, which is the
+  concentration claim stated as a test rather than as an ordering.
+
+EXIT 0

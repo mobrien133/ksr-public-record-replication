@@ -1,0 +1,92 @@
+indexing ksr_es_predictable_vs_unpredictable_allowance_rate_betahat.csv [] 13.18MB/s, eta:  0s                                                                                      indexing ksr_es_predictable_vs_unpredictable_allowance_rate_sigma.csv [] 1.57GB/s, eta:  0s                                                                                      
+[predictable_vs_unpredictable_allowance_rate]  target=2007/2008  nPre=3 nPost=19
+   original CI: [-0.0824, -0.0332]  (excludes 0)
+   Mbar=0.00 -> [-0.0822, -0.0334]
+   Mbar=0.50 -> [-0.1039, -0.0138]
+   Mbar=1.00 -> [-0.1330,  0.0143]  *0*
+   Mbar=1.50 -> [-0.1637,  0.0445]  *0*
+   Mbar=2.00 -> [-0.1954,  0.0762]  *0*
+   breakdown Mbar: 1.00
+indexing ksr_es_predictable_vs_unpredictable_mean_oa_rounds_betahat.csv [] 76.03MB/s, eta:  0s                                                                                      indexing ksr_es_predictable_vs_unpredictable_mean_oa_rounds_sigma.csv [] 1.13GB/s, eta:  0s                                                                                      
+[predictable_vs_unpredictable_mean_oa_rounds]  target=2007/2008  nPre=3 nPost=19
+   original CI: [-0.2046,  0.5105]  (includes 0)
+   Mbar=0.00 -> [-0.2009,  0.5077]  *0*
+   Mbar=0.50 -> [-0.2666,  0.6172]  *0*
+   Mbar=1.00 -> [-0.3104,  0.7487]  *0*
+   Mbar=1.50 -> [-0.3908,  0.9021]  *0*
+   Mbar=2.00 -> [-0.5003,  1.0628]  *0*
+   breakdown Mbar: 0.00
+indexing ksr_es_predictable_vs_unpredictable_mean_log_pendency_betahat.csv [] 142.36MB/s, eta:  0s                                                                                      indexing ksr_es_predictable_vs_unpredictable_mean_log_pendency_sigma.csv [] 1.31GB/s, eta:  0s                                                                                      
+[predictable_vs_unpredictable_mean_log_pendency]  target=2007/2008  nPre=3 nPost=19
+   original CI: [ 0.0114,  0.1502]  (excludes 0)
+   Mbar=0.00 -> [ 0.0120,  0.1495]
+   Mbar=0.50 -> [-0.0021,  0.1736]  *0*
+   Mbar=1.00 -> [-0.0220,  0.2062]  *0*
+   Mbar=1.50 -> [-0.0503,  0.2430]  *0*
+   Mbar=2.00 -> [-0.0829,  0.2813]  *0*
+   breakdown Mbar: 0.50
+indexing ksr_es_predictable_vs_unpredictable_filings_betahat.csv [] 127.04MB/s, eta:  0s                                                                                      indexing ksr_es_predictable_vs_unpredictable_filings_sigma.csv [==] 1.15GB/s, eta:  0s                                                                                      
+[predictable_vs_unpredictable_filings]  target=2007/2008  nPre=5 nPost=17
+   original CI: [-0.1934,  0.1320]  (includes 0)
+   Mbar=0.00 -> [-0.1911,  0.1313]  *0*
+   Mbar=0.50 -> [-0.2875,  0.1546]  *0*
+   Mbar=1.00 -> [-0.4205,  0.2077]  *0*
+   Mbar=1.50 -> [-0.5501,  0.2941]  *0*
+   Mbar=2.00 -> [-0.6830,  0.4171]  *0*
+   breakdown Mbar: 0.00
+indexing ksr_es_businessmethods_vs_unpredictable_allowance_rate_betahat.csv [] 151.12MB/s, eta:  0s                                                                                      indexing ksr_es_businessmethods_vs_unpredictable_allowance_rate_sigma.csv [] 1.52GB/s, eta:  0s                                                                                      
+[businessmethods_vs_unpredictable_allowance_rate]  target=2007/2008  nPre=3 nPost=19
+   original CI: [-0.0526,  0.0142]  (includes 0)
+   Mbar=0.00 -> [-0.0522,  0.0140]  *0*
+   Mbar=0.50 -> [-0.1096,  0.0768]  *0*
+   Mbar=1.00 -> [-0.1840,  0.1532]  *0*
+   Mbar=1.50 -> [-0.2611,  0.2311]  *0*
+   Mbar=2.00 -> [-0.3396,  0.3096]  *0*
+   breakdown Mbar: 0.00
+indexing ksr_es_businessmethods_vs_unpredictable_filings_betahat.csv [] 117.03MB/s, eta:  0s                                                                                      indexing ksr_es_businessmethods_vs_unpredictable_filings_sigma.csv [] 1.25GB/s, eta:  0s                                                                                      
+[businessmethods_vs_unpredictable_filings]  target=2007/2008  nPre=5 nPost=17
+   original CI: [-0.0809,  0.2573]  (includes 0)
+   Mbar=0.00 -> [-0.0777,  0.2539]  *0*
+   Mbar=0.50 -> [-0.2228,  0.3368]  *0*
+   Mbar=1.00 -> [-0.4128,  0.4474]  *0*
+   Mbar=1.50 -> [-0.6028,  0.6098]  *0*
+   Mbar=2.00 -> [-0.7929,  0.7929]  *0*
+   breakdown Mbar: 0.00
+indexing ksr_es_local_decision_allowance_rate_betahat.csv [======] 20.09MB/s, eta:  0s                                                                                      indexing ksr_es_local_decision_allowance_rate_sigma.csv [========] 90.07MB/s, eta:  0s                                                                                      
+[local_decision_allowance_rate]  target=2007/2008  nPre=2 nPost=4
+   original CI: [-0.0699, -0.0334]  (excludes 0)
+   Mbar=0.00 -> [-0.0697, -0.0334]
+   Mbar=0.50 -> [-0.0913, -0.0106]
+   Mbar=1.00 -> [-0.1197,  0.0185]  *0*
+   Mbar=1.50 -> [-0.1503,  0.0491]  *0*
+   Mbar=2.00 -> [-0.1817,  0.0809]  *0*
+   breakdown Mbar: 1.00
+indexing ksr_es_local_decision_mean_log_pendency_betahat.csv [===] 33.65MB/s, eta:  0s                                                                                      indexing ksr_es_local_decision_mean_log_pendency_sigma.csv [====] 100.79MB/s, eta:  0s                                                                                      
+[local_decision_mean_log_pendency]  target=2007/2008  nPre=2 nPost=4
+   original CI: [ 0.0162,  0.1362]  (excludes 0)
+   Mbar=0.00 -> [ 0.0165,  0.1354]
+   Mbar=0.50 -> [ 0.0031,  0.1575]
+   Mbar=1.00 -> [-0.0178,  0.1881]  *0*
+   Mbar=1.50 -> [-0.0460,  0.2225]  *0*
+   Mbar=2.00 -> [-0.0791,  0.2592]  *0*
+   breakdown Mbar: 1.00
+indexing ksr_es_local_update2010_allowance_rate_betahat.csv [====] 50.84MB/s, eta:  0s                                                                                      indexing ksr_es_local_update2010_allowance_rate_sigma.csv [=====] 122.19MB/s, eta:  0s                                                                                      
+[local_update2010_allowance_rate]  target=2011/2012  nPre=2 nPost=5
+   original CI: [-0.0218,  0.0254]  (includes 0)
+   Mbar=0.00 -> [-0.0219,  0.0253]  *0*
+   Mbar=0.50 -> [-0.0479,  0.0547]  *0*
+   Mbar=1.00 -> [-0.0865,  0.0942]  *0*
+   Mbar=1.50 -> [-0.1274,  0.1356]  *0*
+   Mbar=2.00 -> [-0.1694,  0.1775]  *0*
+   breakdown Mbar: 0.00
+indexing ksr_es_local_update2010_mean_log_pendency_betahat.csv [=] 47.62MB/s, eta:  0s                                                                                      indexing ksr_es_local_update2010_mean_log_pendency_sigma.csv [==] 108.55MB/s, eta:  0s                                                                                      
+[local_update2010_mean_log_pendency]  target=2011/2012  nPre=2 nPost=5
+   original CI: [ 0.0660,  0.1821]  (excludes 0)
+   Mbar=0.00 -> [ 0.0658,  0.1820]
+   Mbar=0.50 -> [-0.0267,  0.2650]  *0*
+   Mbar=1.00 -> [-0.1381,  0.3717]  *0*
+   Mbar=1.50 -> [-0.2508,  0.4831]  *0*
+   Mbar=2.00 -> [-0.3681,  0.5922]  *0*
+   breakdown Mbar: 0.50
+wrote 3.24kB in  0s, 188.63MB/s                                                                                    wrote 2.15GB in  0s, 2.15GB/s                                                                                    
+[done] summary -> ksr_honestdid_summary.csv ; plots -> honestdid_*.png

@@ -1,0 +1,42 @@
+ksr_16_matched_exposure.py  input E:\Storage\Google Drive\Dissertation\KSR\ksr_app_level.csv
+GATE finally disposed applications 2002Q2 to 2010Q2: 1212103 against 1212103: PASS
+CHECK series against levels_by_tc.csv and horizon_exposure.csv: largest difference 1.11e-16: PASS
+
+A. ALLOWANCE AND EXPOSURE AT DISPOSITION by filing half-year
+  half    more exposed: allow  cert  decision  guidel.    less exposed: allow  cert  decision  guidel.
+  2001H1              0.786   0.025   0.015   0.012               0.716   0.061   0.034   0.026
+  2001H2              0.787   0.049   0.027   0.022               0.701   0.102   0.056   0.042
+  2002H1              0.771   0.084   0.048   0.037               0.666   0.192   0.105   0.079
+  2002H2              0.767   0.151   0.082   0.065               0.649   0.312   0.171   0.128
+  2003H1              0.742   0.257   0.137   0.106               0.620   0.488   0.286   0.212
+  2003H2              0.710   0.469   0.259   0.197               0.593   0.693   0.454   0.347
+  2004H1              0.687   0.676   0.415   0.317               0.569   0.835   0.620   0.500
+  2004H2              0.656   0.851   0.595   0.471               0.551   0.928   0.775   0.669
+  2005H1              0.635   0.953   0.783   0.661               0.538   0.975   0.879   0.803
+  2005H2              0.621   0.991   0.901   0.814               0.523   0.995   0.947   0.897
+  2006H1              0.594   0.999   0.966   0.917               0.532   0.999   0.983   0.952
+  2006H2              0.603   1.000   0.995   0.977               0.532   1.000   0.997   0.988
+
+B. SLOPE OF ALLOWANCE ON EXPOSURE AT DISPOSITION (2001H1 to 2006H2; 95 percent intervals,
+   2000 draws resampling art units within group, seed 20261212)
+  cert       common -0.179 [-0.200, -0.159]   R2 0.989
+             more exposed -0.177 [-0.201, -0.154]   less exposed -0.182 [-0.215, -0.149]
+             difference, more minus less +0.005 [-0.035, +0.045]
+  decision   common -0.180 [-0.201, -0.159]   R2 0.974
+             more exposed -0.185 [-0.209, -0.161]   less exposed -0.175 [-0.209, -0.141]
+             difference, more minus less -0.010 [-0.052, +0.031]
+  guidelines common -0.184 [-0.206, -0.162]   R2 0.949
+             more exposed -0.193 [-0.218, -0.168]   less exposed -0.174 [-0.210, -0.140]
+             difference, more minus less -0.019 [-0.061, +0.023]
+
+C. GAP AT MATCHED EXPOSURE, more exposed minus less exposed, percentage points
+  cert       0.1:  6.9  0.2:  9.1  0.3:  8.5  0.4:  8.6  0.5:  8.8  0.6:  9.0  0.7:  9.1  0.8:  9.0  0.9:  9.0
+             mean +8.66 [+4.91, +12.44]   change from exposure 0.2 to 0.8 -0.03 [-2.68, +2.37]
+  decision   0.1:  9.0  0.2:  8.4  0.3:  8.6  0.4:  8.7  0.5:  8.6  0.6:  8.4  0.7:  8.5  0.8:  8.5  0.9:  8.7
+             mean +8.61 [+4.84, +12.27]   change from exposure 0.2 to 0.8 +0.16 [-3.07, +2.98]
+  guidelines 0.1:  8.7  0.2:  8.5  0.3:  8.8  0.4:  8.6  0.5:  8.4  0.6:  8.4  0.7:  8.4  0.8:  8.4  0.9:  7.5
+             mean +8.40 [+4.64, +12.12]   change from exposure 0.2 to 0.8 -0.12 [-3.19, +2.93]
+
+D. GAP AT MATCHED FILING COHORT, percentage points, for comparison
+  mean 2002H2 to 2004H1 +11.88 [+7.52, +16.49]   mean 2006H1 to 2006H2 +6.61 [+2.56, +10.79]
+  change -5.27 [-9.02, -1.52]

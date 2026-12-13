@@ -1,0 +1,60 @@
+ksr_05_truncation_probe.py  input E:\Storage\Google Drive\Dissertation\KSR\ksr_app_level.csv
+rows read 10487446; read and filter took 0.5 minutes
+pyfixest 0.50.1
+sample: 3667653 applications, 311 treated and 133 control classes
+GATE 1 (3,667,653 applications; 311 and 133 classes): PASS
+
+B. THE 2007 RUNG (first actions 2004 to 2010, reference 2006)
+  [of_record_all_waits] mean_log_pendency  ATT +0.1110 (0.0210)  path 2004 +0.003, 2005 -0.025, 2007 +0.053, 2008 +0.085, 2009 +0.125, 2010 +0.147
+  [of_record_all_waits] allowance_rate     ATT -0.0393 (0.0127)  path 2004 -0.014, 2005 +0.016, 2007 -0.022, 2008 -0.042, 2009 -0.047, 2010 -0.041
+GATE 2 (reproduces +0.1110 (0.0210) and -0.0393 (0.0127)): PASS
+  [wait_le_730_days] mean_log_pendency  ATT +0.0746 (0.0100)  path 2004 -0.031, 2005 -0.049, 2007 +0.032, 2008 +0.044, 2009 +0.057, 2010 +0.050
+  [wait_le_730_days] allowance_rate     ATT -0.0268 (0.0113)  path 2004 -0.023, 2005 -0.001, 2007 -0.025, 2008 -0.047, 2009 -0.045, 2010 -0.027
+  [wait_le_1095_days] mean_log_pendency  ATT +0.1132 (0.0176)  path 2004 -0.019, 2005 -0.039, 2007 +0.047, 2008 +0.089, 2009 +0.116, 2010 +0.119
+  [wait_le_1095_days] allowance_rate     ATT -0.0402 (0.0122)  path 2004 -0.008, 2005 +0.017, 2007 -0.023, 2008 -0.043, 2009 -0.045, 2010 -0.036
+
+B2. LEADS FROM 2003 (first actions 2003 to 2010, reference 2006)
+  [from2003_all_waits] mean_log_pendency  ATT +0.1019 (0.0219)  path 2003 +0.029, 2004 +0.001, 2005 -0.026, 2007 +0.052, 2008 +0.083, 2009 +0.124, 2010 +0.146
+  [from2003_all_waits] allowance_rate     ATT -0.0310 (0.0130)  path 2003 -0.031, 2004 -0.013, 2005 +0.017, 2007 -0.022, 2008 -0.041, 2009 -0.046, 2010 -0.040
+  [from2003_wait_le_730_days] mean_log_pendency  ATT +0.0825 (0.0116)  path 2003 -0.048, 2004 -0.036, 2005 -0.051, 2007 +0.033, 2008 +0.044, 2009 +0.057, 2010 +0.049
+  [from2003_wait_le_730_days] allowance_rate     ATT -0.0233 (0.0117)  path 2003 -0.025, 2004 -0.020, 2005 +0.002, 2007 -0.026, 2008 -0.047, 2009 -0.044, 2010 -0.027
+
+A. HOW MUCH OF EACH EARLY COHORT THE PANEL CANNOT CONTAIN
+ first_action_year  treated      n  wait_p50_yr  wait_p90_yr  wait_max_yr  ceiling_midyear_yr
+              2003        0  51980        1.333        1.996        2.949               2.494
+              2003        1  66644        1.125        1.706        2.894               2.494
+              2004        0  51353        1.569        2.461        3.948               3.496
+              2004        1  64970        1.172        1.955        3.866               3.496
+              2005        0  55112        1.793        2.847        4.966               4.496
+              2005        1  58880        1.355        2.316        4.901               4.496
+              2006        0  52085        2.094        3.099        5.700               5.495
+              2006        1  62594        1.634        2.686        5.443               5.495
+              2007        0  59232        2.215        3.247        6.639               6.494
+              2007        1  67671        1.832        2.990        6.749               6.494
+              2008        0  69018        2.308        3.469        7.274               7.496
+              2008        1  76312        2.062        3.198        7.398               7.496
+              2009        0  72386        2.218        3.387        8.772               8.496
+              2009        1  76653        2.116        3.291        8.402               8.496
+              2010        0  72936        2.223        3.348        9.109               9.495
+              2010        1  74260        2.242        3.436        9.719               9.495
+              2011        0  83740        2.136        3.157       10.097              10.494
+              2011        1  95245        2.286        3.365       10.097              10.494
+              2012        0  89918        1.821        2.697       11.589              11.496
+              2012        1 104658        1.971        2.979        9.933              11.496
+
+Implied shift in the treated-minus-control gap in mean log pendency if the
+reference cohort's waits had applied (positive = gap biased upward that year):
+ first_action_year  gap_shift_ref2008_2009  missing_t_ref2008_2009  missing_c_ref2008_2009  gap_shift_ref2011_2012  missing_t_ref2011_2012  missing_c_ref2011_2012
+              2003                  0.0253                  0.3290                  0.4033                 -0.0277                  0.3260                  0.2590
+              2004                  0.0095                  0.0668                  0.0986                 -0.0147                  0.0684                  0.0401
+              2005                 -0.0011                  0.0072                  0.0071                 -0.0023                  0.0081                  0.0045
+              2006                 -0.0004                  0.0011                  0.0011                 -0.0003                  0.0011                  0.0007
+              2007                 -0.0001                  0.0002                  0.0003                 -0.0001                  0.0003                  0.0003
+              2008                 -0.0000                  0.0000                  0.0001                 -0.0000                  0.0001                  0.0001
+              2009                  0.0000                  0.0000                  0.0000                  0.0000                  0.0000                  0.0000
+              2010                  0.0000                  0.0000                  0.0000                  0.0000                  0.0000                  0.0000
+              2011                  0.0000                  0.0000                  0.0000                  0.0000                  0.0000                  0.0000
+              2012                  0.0000                  0.0000                  0.0000                  0.0000                  0.0000                  0.0000
+
+C. Share of each arm kept under each ceiling is in truncation_by_year.csv
+total 1.0 minutes

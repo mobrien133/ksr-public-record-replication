@@ -1,0 +1,136 @@
+# record written by ksr_07_logged_reruns.py
+# command: C:\Users\mobri\AppData\Local\Programs\Python\Python313\python.exe E:\Github\Dissertation\dissertation\KSR\ksr_pendency_interval.py --in-csv "E:\Storage\Google Drive\Dissertation\KSR\ksr_app_level.csv" --grouping art_unit
+# started: 2026-11-28T21:28:32
+# python: 3.13.3   pyfixest: 0.50.1
+# script: E:\Github\Dissertation\dissertation\KSR\ksr_pendency_interval.py
+# script bytes: 21034   modified: 2026-11-20T12:56:20
+# ----------------------------------------------------------------------
+pass 1 of 2: building the art_unit tier map ...
+  ... 1 chunk(s)  ... 2 chunk(s)  ... 3 chunk(s)  ... 4 chunk(s)  ... 5 chunk(s)  ... 6 chunk(s)  ... 7 chunk(s)  ... 8 chunk(s)  ... 9 chunk(s)  ... 10 chunk(s)  ... 11 chunk(s)                                        pass 2 of 2: accumulating anchor-quarter cells ...
+  ... 1 chunk(s)  ... 2 chunk(s)  ... 3 chunk(s)  ... 4 chunk(s)  ... 5 chunk(s)  ... 6 chunk(s)  ... 7 chunk(s)  ... 8 chunk(s)  ... 9 chunk(s)  ... 10 chunk(s)  ... 11 chunk(s)                                        
+==============================================================================
+REPLICATION GATE
+==============================================================================
+  grouping: art_unit   treated units 157   control units 148
+  applications in the estimation sample: 3667659
+  the manuscript reports 3,667,653 on the examination margin
+
+==============================================================================
+WHICH INTERVAL IS pendency_days
+==============================================================================
+  mean pendency_days                 :   1079.8 days
+  mean disposition minus filing      :   1079.8 days
+  mean anchor minus filing           :    623.1 days  (first action)
+  pendency_days less disposition gap :     +0.0 days
+  CONFIRMED: pendency_days is filing to DISPOSITION, so the
+  reported pendency margin is total prosecution duration and
+  sections 4.3 and A.3 describe the wrong interval.
+
+==============================================================================
+FIVE-WINDOW COURT-AGENCY DECOMPOSITION, BOTH INTERVALS
+==============================================================================
+  The published column is Table 1 Panel A, which was estimated on
+  pendency_days. If the total-pendency row does not reproduce it,
+  nothing else on this page is trustworthy either.
+
+C:\Users\mobri\AppData\Local\Programs\Python\Python313\Lib\site-packages\cupy\_environment.py:215: UserWarning: CUDA path could not be detected. Set CUDA_PATH environment variable if CuPy fails to load.
+  warnings.warn(
+------------------------------------------------------------------------------
+  TOTAL pendency, filing to disposition (as published)
+------------------------------------------------------------------------------
+  window                             coef        se         p    published
+  certiorari  2006Q3-2007Q1       +0.0269    0.0193     0.164 +0.022 (0.017)
+  decision    2007Q2-Q3           +0.0588    0.0339     0.083 +0.048 (0.021)
+  guide2007   2007Q4-2010Q2       +0.1321    0.0472     0.006 +0.125 (0.025)
+  update2010  2010Q3-2023Q4       +0.1677    0.0334     0.000 +0.174 (0.036)
+  update2024  2024Q1-             +0.0029    0.0370     0.937             
+
+------------------------------------------------------------------------------
+  FIRST-ACTION pendency, filing to anchor (as described)
+------------------------------------------------------------------------------
+  window                             coef        se         p    published
+  certiorari  2006Q3-2007Q1       +0.0320    0.0269     0.235             
+  decision    2007Q2-Q3           +0.0570    0.0337     0.092             
+  guide2007   2007Q4-2010Q2       +0.1796    0.0374     0.000             
+  update2010  2010Q3-2023Q4       +0.2693    0.0400     0.000             
+  update2024  2024Q1-             -0.0112    0.0460     0.807             
+
+------------------------------------------------------------------------------
+  allowance rate, for reference
+------------------------------------------------------------------------------
+  window                             coef        se         p    published
+  certiorari  2006Q3-2007Q1       -0.0281    0.0114     0.014             
+  decision    2007Q2-Q3           -0.0475    0.0162     0.004             
+  guide2007   2007Q4-2010Q2       -0.0656    0.0196     0.001             
+  update2010  2010Q3-2023Q4       -0.0554    0.0180     0.002             
+  update2024  2024Q1-             -0.0422    0.0197     0.033             
+
+==============================================================================
+LOCAL 2007 EVENT STUDY, BOTH INTERVALS   (anchor 2004-2010, ref 2006)
+==============================================================================
+C:\Users\mobri\AppData\Local\Programs\Python\Python313\Lib\site-packages\pyfixest\estimation\formula\model_matrix.py:149: UserWarning: 3 singleton fixed effect(s) dropped from the model.
+  warnings.warn(
+------------------------------------------------------------------------------
+  TOTAL pendency
+------------------------------------------------------------------------------
+    2004  +0.0040  (se 0.0209)
+    2005  -0.0261  (se 0.0130)
+    2007  +0.0588  (se 0.0234)
+    2008  +0.0921  (se 0.0383)
+    2009  +0.1439  (se 0.0464)
+    2010  +0.1942  (se 0.0398)
+    post-2007 mean of the annual coefficients: +0.1223
+    published local ATT on this margin: +0.111 (se 0.021)
+
+C:\Users\mobri\AppData\Local\Programs\Python\Python313\Lib\site-packages\pyfixest\estimation\formula\model_matrix.py:149: UserWarning: 3 singleton fixed effect(s) dropped from the model.
+  warnings.warn(
+------------------------------------------------------------------------------
+  FIRST-ACTION pendency
+------------------------------------------------------------------------------
+    2004  -0.0544  (se 0.0294)
+    2005  -0.0513  (se 0.0187)
+    2007  +0.0619  (se 0.0212)
+    2008  +0.1009  (se 0.0314)
+    2009  +0.1875  (se 0.0354)
+    2010  +0.2346  (se 0.0410)
+    post-2007 mean of the annual coefficients: +0.1463
+
+==============================================================================
+SECTION 6.5 EXPOSURE SHARES, RECOMPUTED ON EACH INTERVAL
+==============================================================================
+  Share of the treated arm's interval falling after 2007-10-10, by
+  anchor year. The manuscript publishes 0.008, 0.250, 0.551 and
+  0.788 for 2007 through 2010 and calls them shares of the
+  filing-to-first-action wait. The first-action column is what that
+  claim should reproduce; the total column is what the outcome
+  actually spans.
+
+    year   first action          total    published
+    2004          0.000          0.014             
+    2005          0.000          0.039             
+    2006          0.000          0.107             
+    2007          0.015          0.325        0.008
+    2008          0.426          0.637        0.250
+    2009          0.788          0.854        0.551
+    2010          0.946          0.959        0.788
+    2011          0.995          0.995             
+
+==============================================================================
+WHAT THIS DECIDES
+==============================================================================
+  The decision window is 2007Q2 to Q3. On TOTAL pendency those
+  applications dispose around 2010, so most of the prosecution being
+  measured happened under the 2007 guidance, and the coefficient is
+  an upper bound on a decision effect rather than an estimate of one.
+  On FIRST-ACTION pendency the interval closes at the anchor quarter,
+  so the guidance cannot reach backwards into it and the window is
+  cleanly identified.
+
+  If the decision window survives on first-action pendency, the
+  paper keeps its court-versus-agency claim and gains an outcome on
+  which section 6.5's argument is true as written. If it does not,
+  the honest reading is a pure guidance effect phasing in by
+  exposure, with the court a non-event on both margins, which costs
+  the ratchet reading and is cleaner for the framework.
+
+EXIT 0

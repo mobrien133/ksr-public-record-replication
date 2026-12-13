@@ -1,0 +1,8 @@
+class    allowance_rate     target -0.0625  drift needed per bin -0.0057  late slope -0.0018 (0.0014)  t against needed +2.75  t against zero -1.23
+class    mean_log_pendency  target +0.1956  drift needed per bin +0.0178  late slope +0.0134 (0.0032)  t against needed -1.39  t against zero +4.23
+class    mean_oa_rounds     target +0.1913  drift needed per bin +0.0174  late slope -0.0019 (0.0057)  t against needed -3.35  t against zero -0.32
+class    rce_rate           target +0.0276  drift needed per bin +0.0025  late slope +0.0003 (0.0012)  t against needed -1.86  t against zero +0.25
+artunit  allowance_rate     target -0.0613  drift needed per bin -0.0056  late slope +0.0020 (0.0016)  t against needed +4.74  t against zero +1.25
+artunit  mean_log_pendency  target +0.2440  drift needed per bin +0.0222  late slope +0.0160 (0.0039)  t against needed -1.58  t against zero +4.06
+artunit  mean_oa_rounds     target +0.3410  drift needed per bin +0.0310  late slope +0.0166 (0.0107)  t against needed -1.35  t against zero +1.55
+artunit  rce_rate           target +0.0551  drift needed per bin +0.0050  late slope +0.0056 (0.0023)  t against needed +0.24  t against zero +2.40

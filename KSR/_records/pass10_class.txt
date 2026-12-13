@@ -1,0 +1,344 @@
+# record written by ksr_07_logged_reruns.py
+# command: C:\Users\mobri\AppData\Local\Programs\Python\Python313\python.exe E:\Github\Dissertation\dissertation\submission\Archive\ksr_pass10_inference.py --in-csv "E:\Storage\Google Drive\Dissertation\KSR\ksr_app_level.csv"
+# started: 2026-11-28T21:29:47
+# python: 3.13.3   pyfixest: 0.50.1
+# script: E:\Github\Dissertation\dissertation\submission\Archive\ksr_pass10_inference.py
+# script bytes: 59103   modified: 2026-11-20T12:56:20
+# ----------------------------------------------------------------------
+pass 1 of 2: building the uspc_class tier map ...
+  ... 1 chunk(s)  ... 2 chunk(s)  ... 3 chunk(s)  ... 4 chunk(s)  ... 5 chunk(s)  ... 6 chunk(s)  ... 7 chunk(s)  ... 8 chunk(s)  ... 9 chunk(s)  ... 10 chunk(s)  ... 11 chunk(s)                                            pass 2 of 2: accumulating anchor-quarter cells ...
+  ... 1 chunk(s)  ... 2 chunk(s)  ... 3 chunk(s)  ... 4 chunk(s)  ... 5 chunk(s)  ... 6 chunk(s)  ... 7 chunk(s)  ... 8 chunk(s)  ... 9 chunk(s)  ... 10 chunk(s)  ... 11 chunk(s)                                            
+==============================================================================
+REPLICATION GATE
+==============================================================================
+  grouping: uspc_class   treated units  310   control units  134
+  treated set: core, TC 3600/3700
+  applications: 3667659   (manuscript: 3,667,653 on the core)
+  clusters: 444
+
+C:\Users\mobri\AppData\Local\Programs\Python\Python313\Lib\site-packages\cupy\_environment.py:215: UserWarning: CUDA path could not be detected. Set CUDA_PATH environment variable if CuPy fails to load.
+  warnings.warn(
+C:\Users\mobri\AppData\Local\Programs\Python\Python313\Lib\site-packages\pyfixest\estimation\formula\model_matrix.py:149: UserWarning: 15 singleton fixed effect(s) dropped from the model.
+  warnings.warn(
+  --------------------------------------------------------------------------
+  Table 1 Panel A, TOTAL pendency
+  --------------------------------------------------------------------------
+    window                                   coef        se      published
+    certiorari                            +0.0217    0.0167     +0.022 (0.017) OK
+    decision                              +0.0475    0.0207     +0.048 (0.021) OK
+    guide2007                             +0.1248    0.0253     +0.125 (0.025) OK
+    update2010                            +0.1735    0.0357     +0.174 (0.036) OK
+    update2024                            +0.0196    0.0327    (not gated)
+
+C:\Users\mobri\AppData\Local\Programs\Python\Python313\Lib\site-packages\pyfixest\estimation\formula\model_matrix.py:149: UserWarning: 15 singleton fixed effect(s) dropped from the model.
+  warnings.warn(
+  --------------------------------------------------------------------------
+  Table 1 Panel A, allowance rate
+  --------------------------------------------------------------------------
+    window                                   coef        se      published
+    certiorari                            -0.0060    0.0086     -0.006 (0.009) OK
+    decision                              -0.0106    0.0115     -0.011 (0.012) OK
+    guide2007                             -0.0372    0.0149     -0.037 (0.015) OK
+    update2010                            -0.0523    0.0161     -0.052 (0.016) OK
+    update2024                            -0.0411    0.0150    (not gated)
+
+C:\Users\mobri\AppData\Local\Programs\Python\Python313\Lib\site-packages\pyfixest\estimation\formula\model_matrix.py:149: UserWarning: 15 singleton fixed effect(s) dropped from the model.
+  warnings.warn(
+  --------------------------------------------------------------------------
+  Section 6.5, FIRST-ACTION pendency
+  --------------------------------------------------------------------------
+    window                                   coef        se      published
+    certiorari                            +0.0331    0.0266    (not gated)
+    decision                              +0.0556    0.0353     +0.056 (0.035) OK
+    guide2007                             +0.1780    0.0420     +0.178 (0.042) OK
+    update2010                            +0.2691    0.0507    (not gated)
+    update2024                            -0.0146    0.0464    (not gated)
+
+==============================================================================
+LOCAL EVENT STUDIES
+==============================================================================
+C:\Users\mobri\AppData\Local\Programs\Python\Python313\Lib\site-packages\pyfixest\estimation\formula\model_matrix.py:149: UserWarning: 13 singleton fixed effect(s) dropped from the model.
+  warnings.warn(
+  --------------------------------------------------------------------------
+  2007 onset, total pendency (Table 2: +0.111, se 0.021)   (ref 2006, 425 clusters)
+  --------------------------------------------------------------------------
+    2004  +0.0052  (se 0.0171)
+    2005  -0.0238  (se 0.0093)
+    2007  +0.0540  (se 0.0120)
+    2008  +0.0856  (se 0.0202)
+    2009  +0.1257  (se 0.0221)
+    2010  +0.1491  (se 0.0262)
+
+    mean of the post-2007 annual coefficients: +0.1036  (published local ATT +0.111)
+
+C:\Users\mobri\AppData\Local\Programs\Python\Python313\Lib\site-packages\pyfixest\estimation\formula\model_matrix.py:149: UserWarning: 9 singleton fixed effect(s) dropped from the model.
+  warnings.warn(
+  --------------------------------------------------------------------------
+  2024 update, allowance (Table 2: +0.015, se 0.009)   (ref 2022, 422 clusters)
+  --------------------------------------------------------------------------
+    2021  -0.0045  (se 0.0056)
+    2023  +0.0127  (se 0.0057)
+    2024  +0.0168  (se 0.0072)
+    2025  +0.0184  (se 0.0136)
+
+==============================================================================
+F1-ii  DOES THE DECISION WINDOW DIFFER FROM THE GUIDANCE WINDOW?
+==============================================================================
+  Section 6.5 compares them by their separate p-values. They come
+  from one regression, so the difference is one restriction and its
+  standard error uses the covariance rather than assuming it away.
+
+  --------------------------------------------------------------------------
+  FIRST-ACTION pendency (the margin 6.5 reads)
+  --------------------------------------------------------------------------
+    decision                   +0.0556  (se 0.0353)
+    guidance                   +0.1780  (se 0.0420)
+    difference                 -0.1224
+    se, true (uses cov)          0.0224
+    se, independence approx      0.0548
+    correlation of the two      +0.8454
+    F(1, 443) = 29.784   p = 0.0000
+    The covariance is POSITIVE, so the independence
+    approximation OVERSTATES the standard error and any
+    p-value computed from it is conservative. That is the
+    direction 6.3 asserts for the nested comparison and it
+    holds here by measurement rather than by argument.
+
+  --------------------------------------------------------------------------
+  TOTAL pendency (not identified; shown for completeness)
+  --------------------------------------------------------------------------
+    decision                   +0.0475  (se 0.0207)
+    guidance                   +0.1248  (se 0.0253)
+    difference                 -0.0773
+    se, true (uses cov)          0.0146
+    se, independence approx      0.0327
+    correlation of the two      +0.8160
+    F(1, 443) = 27.871   p = 0.0000
+    The covariance is POSITIVE, so the independence
+    approximation OVERSTATES the standard error and any
+    p-value computed from it is conservative. That is the
+    direction 6.3 asserts for the nested comparison and it
+    holds here by measurement rather than by argument.
+
+  --------------------------------------------------------------------------
+  allowance rate
+  --------------------------------------------------------------------------
+    decision                   -0.0106  (se 0.0115)
+    guidance                   -0.0372  (se 0.0149)
+    difference                 +0.0266
+    se, true (uses cov)          0.0088
+    se, independence approx      0.0189
+    correlation of the two      +0.8103
+    F(1, 443) = 9.188   p = 0.0026
+    The covariance is POSITIVE, so the independence
+    approximation OVERSTATES the standard error and any
+    p-value computed from it is conservative. That is the
+    direction 6.3 asserts for the nested comparison and it
+    holds here by measurement rather than by argument.
+
+==============================================================================
+F1-i  THE EXPOSURE REGRESSION, WITH INFERENCE
+==============================================================================
+  Section 6.5 regresses the four annual coefficients on the realized
+  exposure share and reads the intercept as the April decision's
+  effect. The four coefficients are estimates with a known 4x4
+  covariance matrix. OLS on them reports no uncertainty at all, so
+  'indistinguishable from zero' is not a statement the current
+  exercise can make. GLS using that matrix makes it one.
+
+      year         coef           se     exposure    published
+      2007      +0.0540       0.0120        0.324        0.324
+      2008      +0.0856       0.0202        0.636        0.636
+      2009      +0.1257       0.0221        0.854        0.854
+      2010      +0.1491       0.0262        0.959        0.959
+
+    two-step OLS (what the manuscript reports)
+      slope        +0.1480    published +0.148
+      intercept    +0.0010    published +0.001
+      R-squared      0.9703    published  0.971
+      OK, reproduces 6.5
+
+    GLS using the coefficients' covariance matrix
+      slope        +0.1354  (se 0.0320)  t =  +4.24  p = 0.0000
+      intercept    +0.0138  (se 0.0134)  t =  +1.03  p = 0.3058
+      intercept 95% interval  [-0.0126, +0.0401]
+      proportionality test: F(2, 424) = 1.064   p = 0.3460
+
+    READING. The slope is the guidance effect at full
+    exposure. The intercept is the effect with none of the
+    prosecution run under the guidance, which is the April
+    decision. It now has an interval, so it can be reported
+    as a bound rather than as a point that looks like zero.
+    The proportionality test is the design's own structural
+    prediction and it can fail: a small p-value says the
+    four rungs do NOT lie on a line through the exposure
+    schedule, which would withdraw the exposure argument
+    rather than refine it.
+
+==============================================================================
+F1-iii and F5  EQUIVALENCE BOUNDS: WHAT EACH NULL EXCLUDES
+==============================================================================
+  Pass 10: a null described as zero is backed by a bound or by a
+  point estimate of the wrong sign, or it is not described as zero.
+
+  --------------------------------------------------------------------------
+  F1-iii  the April decision, on first-action pendency
+  --------------------------------------------------------------------------
+    estimate              +0.0556  (se 0.0353)
+    95% interval        [-0.0138, +0.1249]  (t crit 1.965, 444 clusters)
+    the manuscript denies an effect of POSITIVE sign here.
+    largest such effect the data do NOT exclude: +0.1249
+    as a share of the guidance point estimate (+0.1780): 70%
+    one-sided test excluding an effect as large as that
+    margin: t = +3.469   p = 0.0003
+    EXCLUDED at 5 percent. This is an equivalence result
+    and can be stated as one.
+
+  --------------------------------------------------------------------------
+  F5  the 2024 guidance, on allowance
+  --------------------------------------------------------------------------
+    estimate              +0.0168  (se 0.0072)
+    95% interval        [+0.0027, +0.0309]  (t crit 1.966, 422 clusters)
+    the manuscript denies an effect of NEGATIVE sign here.
+    largest such effect the data do NOT exclude: +0.0027
+    as a share of the 2007 allowance rung (-0.0390): 7%
+    one-sided test excluding an effect as large as that
+    margin: t = +7.782   p = 0.0000
+    EXCLUDED at 5 percent. This is an equivalence result
+    and can be stated as one.
+    The point estimate also carries the WRONG SIGN for
+    the effect being ruled out, which Pass 10 says to
+    state because it is stronger than a bare null.
+
+==============================================================================
+F4a and F4b  THE CERTIORARI SENTENCE IN 6.4
+==============================================================================
+  6.4: 'produces no examiner response (pendency +2.2 percent,
+  p = 0.12, and of the wrong sign for anticipation on allowance)'.
+
+    certiorari allowance   -0.0060  (se 0.0086)
+    treated set            core
+    The sign is NEGATIVE, which is the sign a standard making
+    rejection easier predicts, so it is the RIGHT sign for
+    anticipation and 6.4's parenthetical is wrong for this
+    treated set. Run --wide-treated: 6.8 reports +0.018
+    there, and a positive coefficient is where the
+    wrong-sign claim belongs.
+
+    certiorari pendency    +0.0217  (se 0.0167)
+    p from the estimator   0.1947
+    p the manuscript prints 0.1200
+    p implied by the published pair +0.022 (0.017): 0.1963
+    MISMATCH. The estimator's p and the printed 0.12 differ
+    by more than rounding. One of the two is wrong and the
+    estimator is the one to believe. Fix the sentence to the
+    p above, and check whether the same slip reached any
+    other p-value quoted in prose rather than in a table.
+
+    2024 allowance p from this run  0.0194
+    p the manuscript prints         0.1200
+    MISMATCH, milder than the certiorari one but the same
+    class. Reconcile both against the estimator's output.
+
+==============================================================================
+F4c  IS THE FREED CERTIORARI YEAR AN INDEPENDENT CHECK?
+==============================================================================
+  6.8 presents the 2006 coefficient, estimated once 2006 is freed
+  from the normalization, as the non-event conclusion reached
+  without the constraint that had been assuming it. Within one
+  sample that coefficient is identically minus the 2005 lead from
+  the 2006-referenced fit. Both fits are run here on the SAME window
+  so the identity is exact if it holds at all.
+
+C:\Users\mobri\AppData\Local\Programs\Python\Python313\Lib\site-packages\pyfixest\estimation\formula\model_matrix.py:149: UserWarning: 15 singleton fixed effect(s) dropped from the model.
+  warnings.warn(
+  --------------------------------------------------------------------------
+  total pendency, window 2003-2010, ref 2006   (ref 2006, 429 clusters)
+  --------------------------------------------------------------------------
+    2003  +0.0310  (se 0.0211)
+    2004  +0.0031  (se 0.0172)
+    2005  -0.0253  (se 0.0092)
+    2007  +0.0533  (se 0.0119)
+    2008  +0.0845  (se 0.0198)
+    2009  +0.1252  (se 0.0219)
+    2010  +0.1486  (se 0.0261)
+
+C:\Users\mobri\AppData\Local\Programs\Python\Python313\Lib\site-packages\pyfixest\estimation\formula\model_matrix.py:149: UserWarning: 15 singleton fixed effect(s) dropped from the model.
+  warnings.warn(
+  --------------------------------------------------------------------------
+  total pendency, window 2003-2010, ref 2005   (ref 2005, 429 clusters)
+  --------------------------------------------------------------------------
+    2003  +0.0563  (se 0.0175)
+    2004  +0.0284  (se 0.0117)
+    2006  +0.0253  (se 0.0092)
+    2007  +0.0785  (se 0.0156)
+    2008  +0.1098  (se 0.0227)
+    2009  +0.1505  (se 0.0244)
+    2010  +0.1739  (se 0.0279)
+
+    2005 lead, ref 2006        -0.0253
+    2006 coefficient, ref 2005 +0.0253
+    sum (zero if an identity)  -0.000000
+    IDENTITY CONFIRMED to machine precision. Freeing the
+    normalization restates the 2005 lead; it is not an
+    independent confirmation of the certiorari
+    non-event, and 6.8 should say so. It remains worth
+    reporting as the check that the specification
+    recovers deviations rather than levels, which is
+    what 6.8 claims two sentences earlier.
+
+C:\Users\mobri\AppData\Local\Programs\Python\Python313\Lib\site-packages\pyfixest\estimation\formula\model_matrix.py:149: UserWarning: 15 singleton fixed effect(s) dropped from the model.
+  warnings.warn(
+  --------------------------------------------------------------------------
+  allowance, window 2003-2010, ref 2006   (ref 2006, 429 clusters)
+  --------------------------------------------------------------------------
+    2003  -0.0314  (se 0.0109)
+    2004  -0.0136  (se 0.0089)
+    2005  +0.0168  (se 0.0069)
+    2007  -0.0228  (se 0.0081)
+    2008  -0.0409  (se 0.0122)
+    2009  -0.0455  (se 0.0139)
+    2010  -0.0407  (se 0.0136)
+
+C:\Users\mobri\AppData\Local\Programs\Python\Python313\Lib\site-packages\pyfixest\estimation\formula\model_matrix.py:149: UserWarning: 15 singleton fixed effect(s) dropped from the model.
+  warnings.warn(
+  --------------------------------------------------------------------------
+  allowance, window 2003-2010, ref 2005   (ref 2005, 429 clusters)
+  --------------------------------------------------------------------------
+    2003  -0.0483  (se 0.0096)
+    2004  -0.0304  (se 0.0067)
+    2006  -0.0168  (se 0.0069)
+    2007  -0.0397  (se 0.0106)
+    2008  -0.0577  (se 0.0141)
+    2009  -0.0623  (se 0.0157)
+    2010  -0.0575  (se 0.0156)
+
+    2005 lead, ref 2006        +0.0168
+    2006 coefficient, ref 2005 -0.0168
+    sum (zero if an identity)  +0.000000
+    IDENTITY CONFIRMED to machine precision. Freeing the
+    normalization restates the 2005 lead; it is not an
+    independent confirmation of the certiorari
+    non-event, and 6.8 should say so. It remains worth
+    reporting as the check that the specification
+    recovers deviations rather than levels, which is
+    what 6.8 claims two sentences earlier.
+
+==============================================================================
+VERDICT
+==============================================================================
+  Gate clean: every published row reproduced within tolerance,
+  so the new statistics stand on the same cells as Table 1,
+  Table 2 and section 6.5.
+
+  Five objects now exist that the paper needs and did not have:
+    the decision-versus-guidance difference and its F test
+    the exposure intercept with a standard error and an interval
+    the proportionality test the exposure argument can fail
+    the two equivalence bounds
+    the certiorari sign and the two p-values, settled
+
+  Run --grouping art_unit next for the second grouping, and
+  --wide-treated once for F4a's aggregate sign.
+
+EXIT 0

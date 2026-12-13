@@ -1,0 +1,112 @@
+ksr_15_horizon.py  input E:\Storage\Google Drive\Dissertation\KSR\ksr_app_level.csv
+K14: applications abandoned before any rejection are KEPT. Disposed applications
+2002Q2 to 2010Q2: 1265389, against 1212103 in the filing-cohort sample: 53286 added (0.0421)
+final grant rate differs from levels_by_tc.csv by up to 0.0416 (expected: wider sample)
+disposed applications, 2001H1 to 2010H1: 1442571; with a disposition date: 1442571; without: 0 (0.0000)
+
+A. EXPOSURE AT DISPOSITION: share of dated final dispositions that fall after each date
+  half     more exposed: cert  decision  guidelines     less exposed: cert  decision  guidelines
+  2001H1                 0.025    0.015    0.012                0.059    0.033    0.025
+  2001H2                 0.048    0.027    0.021                0.099    0.054    0.041
+  2002H1                 0.083    0.047    0.036                0.183    0.100    0.075
+  2002H2                 0.149    0.081    0.064                0.300    0.163    0.121
+  2003H1                 0.255    0.135    0.105                0.478    0.272    0.202
+  2003H2                 0.466    0.257    0.194                0.687    0.438    0.331
+  2004H1                 0.673    0.413    0.314                0.830    0.608    0.484
+  2004H2                 0.849    0.593    0.469                0.924    0.770    0.656
+  2005H1                 0.950    0.781    0.658                0.972    0.874    0.797
+  2005H2                 0.989    0.900    0.813                0.992    0.943    0.891
+  2006H1                 0.998    0.964    0.915                0.999    0.980    0.948
+  2006H2                 1.000    0.994    0.975                1.000    0.995    0.985
+  2007H1                 1.000    0.999    0.996                1.000    0.999    0.995
+  2007H2                 1.000    1.000    0.999                1.000    1.000    0.999
+  2008H1                 1.000    1.000    1.000                1.000    1.000    1.000
+  2008H2                 1.000    1.000    1.000                1.000    1.000    1.000
+  2009H1                 1.000    1.000    1.000                1.000    1.000    1.000
+  2009H2                 1.000    1.000    1.000                1.000    1.000    1.000
+  2010H1                 1.000    1.000    1.000                1.000    1.000    1.000
+
+B. FIXED-HORIZON OUTCOMES by filing half-year (shares of all applications in the cohort)
+  c = cohort clear of certiorari at this horizon, d = clear of the decision, - = neither
+  horizon 24 months
+  half  clear   more: allowed  abandoned  allow|disp     less: allowed  abandoned  allow|disp
+  2001H1   c            0.411      0.115       0.782         0.253      0.097       0.723
+  2001H2   c            0.381      0.102       0.789         0.231      0.087       0.727
+  2002H1   c            0.371      0.098       0.791         0.185      0.072       0.720
+  2002H2   c            0.339      0.091       0.789         0.170      0.065       0.724
+  2003H1   c            0.282      0.085       0.768         0.142      0.058       0.710
+  2003H2   c            0.211      0.072       0.744         0.090      0.047       0.655
+  2004H1   d            0.175      0.063       0.736         0.071      0.048       0.595
+  2004H2   d            0.164      0.061       0.728         0.064      0.050       0.564
+  2005H1   -            0.144      0.054       0.727         0.067      0.047       0.587
+  2005H2   -            0.130      0.050       0.720         0.058      0.047       0.552
+  2006H1   -            0.111      0.056       0.666         0.059      0.049       0.545
+  2006H2   -            0.098      0.053       0.651         0.053      0.047       0.533
+  2007H1   -            0.089      0.051       0.635         0.052      0.050       0.507
+  2007H2   -            0.077      0.058       0.571         0.048      0.054       0.468
+  2008H1   -            0.075      0.057       0.568         0.057      0.063       0.474
+  2008H2   -            0.081      0.046       0.636         0.066      0.060       0.527
+  2009H1   -            0.082      0.038       0.682         0.075      0.053       0.587
+  2009H2   -            0.080      0.037       0.681         0.086      0.060       0.590
+  2010H1   -            0.097      0.041       0.705         0.102      0.057       0.641
+  horizon 36 months
+  half  clear   more: allowed  abandoned  allow|disp     less: allowed  abandoned  allow|disp
+  2001H1   c            0.674      0.193       0.778         0.500      0.208       0.707
+  2001H2   c            0.649      0.179       0.783         0.460      0.196       0.701
+  2002H1   c            0.596      0.180       0.768         0.406      0.185       0.687
+  2002H2   c            0.570      0.171       0.769         0.361      0.163       0.690
+  2003H1   d            0.522      0.172       0.753         0.298      0.155       0.657
+  2003H2   d            0.445      0.169       0.725         0.240      0.154       0.609
+  2004H1   -            0.406      0.162       0.714         0.217      0.151       0.590
+  2004H2   -            0.362      0.163       0.689         0.189      0.148       0.561
+  2005H1   -            0.314      0.160       0.662         0.171      0.146       0.540
+  2005H2   -            0.278      0.153       0.645         0.155      0.147       0.513
+  2006H1   -            0.242      0.167       0.593         0.151      0.154       0.495
+  2006H2   -            0.223      0.176       0.560         0.144      0.168       0.461
+  2007H1   -            0.212      0.185       0.535         0.151      0.183       0.452
+  2007H2   -            0.225      0.178       0.558         0.167      0.184       0.476
+  2008H1   -            0.231      0.160       0.591         0.185      0.187       0.497
+  2008H2   -            0.243      0.146       0.625         0.195      0.190       0.507
+  2009H1   -            0.286      0.159       0.643         0.239      0.202       0.542
+  2009H2   -            0.275      0.148       0.649         0.249      0.197       0.559
+  2010H1   -            0.322      0.171       0.653         0.293      0.208       0.586
+  horizon 48 months
+  half  clear   more: allowed  abandoned  allow|disp     less: allowed  abandoned  allow|disp
+  2001H1   c            0.731      0.210       0.777         0.605      0.258       0.701
+  2001H2   c            0.719      0.202       0.781         0.575      0.260       0.689
+  2002H1   d            0.687      0.212       0.764         0.511      0.274       0.651
+  2002H2   d            0.674      0.206       0.766         0.479      0.276       0.635
+  2003H1   -            0.639      0.219       0.745         0.439      0.276       0.614
+  2003H2   -            0.573      0.231       0.712         0.386      0.280       0.579
+  2004H1   -            0.529      0.241       0.687         0.351      0.280       0.556
+  2004H2   -            0.482      0.255       0.654         0.322      0.280       0.535
+  2005H1   -            0.436      0.267       0.620         0.297      0.288       0.508
+  2005H2   -            0.405      0.280       0.592         0.277      0.312       0.470
+  2006H1   -            0.375      0.311       0.547         0.281      0.335       0.456
+  2006H2   -            0.388      0.305       0.560         0.294      0.334       0.469
+  2007H1   -            0.393      0.306       0.562         0.316      0.339       0.482
+  2007H2   -            0.392      0.296       0.570         0.328      0.336       0.494
+  2008H1   -            0.410      0.287       0.588         0.341      0.331       0.507
+  2008H2   -            0.446      0.279       0.615         0.356      0.337       0.514
+  2009H1   -            0.486      0.270       0.643         0.403      0.324       0.554
+  2009H2   -            0.487      0.266       0.647         0.409      0.315       0.565
+  2010H1   -            0.510      0.268       0.655         0.439      0.309       0.587
+
+C. CHANGE FROM 2001H1 TO THE LAST COHORT CLEAR OF CERTIORARI, percentage points
+  (95 percent intervals: 2000 draws resampling art units within group, seed 20261211)
+  horizon 24 months, 2001H1 to 2003H2 (6 clear cohorts)
+    allowed     more exposed -20.05 [-22.94, -17.23]   less exposed -16.35 [-19.23, -13.51]   difference  -3.70 [ -7.78,  +0.32]
+    abandoned   more exposed  -4.25 [ -5.43,  -3.07]   less exposed  -4.97 [ -6.04,  -3.95]   difference  +0.72 [ -0.82,  +2.34]
+    allow|disp  more exposed  -3.73 [ -6.13,  -1.40]   less exposed  -6.79 [ -9.73,  -3.91]   difference  +3.06 [ -0.67,  +6.74]
+  horizon 36 months, 2001H1 to 2002H2 (4 clear cohorts)
+    allowed     more exposed -10.43 [-12.93,  -8.01]   less exposed -13.92 [-16.87, -10.95]   difference  +3.49 [ -0.48,  +7.21]
+    abandoned   more exposed  -2.15 [ -3.28,  -1.12]   less exposed  -4.51 [ -6.14,  -3.11]   difference  +2.36 [ +0.62,  +4.30]
+    allow|disp  more exposed  -0.87 [ -2.22,  +0.45]   less exposed  -1.71 [ -3.99,  +0.40]   difference  +0.84 [ -1.73,  +3.57]
+  horizon 48 months, 2001H1 to 2001H2 (2 clear cohorts)
+    allowed     more exposed  -1.22 [ -2.25,  -0.22]   less exposed  -3.05 [ -4.41,  -1.79]   difference  +1.82 [ +0.22,  +3.49]
+    abandoned   more exposed  -0.75 [ -1.51,  +0.01]   less exposed  +0.13 [ -0.76,  +1.01]   difference  -0.88 [ -2.04,  +0.28]
+    allow|disp  more exposed  +0.34 [ -0.49,  +1.23]   less exposed  -1.20 [ -2.34,  -0.12]   difference  +1.54 [ +0.18,  +2.99]
+
+CAUTION. A fixed horizon conditions on speed. Read 'allowed' and 'abandoned' (shares of
+all applications filed) first; 'allow|disp' changes when the queue lengthens even if no
+examiner decides any application differently.

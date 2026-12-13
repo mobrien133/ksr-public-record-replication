@@ -1,0 +1,1445 @@
+# record written by ksr_07_logged_reruns.py
+# command: C:\Users\mobri\AppData\Local\Programs\Python\Python313\python.exe E:\Github\Dissertation\dissertation\KSR\ksr_cohort_outcomes.py --in-csv "E:\Storage\Google Drive\Dissertation\KSR\ksr_app_level.csv" --queue-lag 16 --lead-from -22 --exposure-gls --grouping art_unit
+# started: 2026-11-28T21:36:14
+# python: 3.13.3   pyfixest: 0.50.1
+# script: E:\Github\Dissertation\dissertation\KSR\ksr_cohort_outcomes.py
+# script bytes: 66626   modified: 2026-11-20T12:56:20
+# ----------------------------------------------------------------------
+pass 1 of 2: building the art_unit tier map ...
+  ... 1 chunk(s)  ... 2 chunk(s)  ... 3 chunk(s)  ... 4 chunk(s)  ... 5 chunk(s)  ... 6 chunk(s)  ... 7 chunk(s)  ... 8 chunk(s)  ... 9 chunk(s)  ... 10 chunk(s)  ... 11 chunk(s)                                        pass 2 of 2: accumulating filing cohorts ...
+  ... 1 chunk(s)  ... 2 chunk(s)  ... 3 chunk(s)  ... 4 chunk(s)  ... 5 chunk(s)  ... 6 chunk(s)  ... 7 chunk(s)  ... 8 chunk(s)  ... 9 chunk(s)  ... 10 chunk(s)  ... 11 chunk(s)                                        
+==============================================================================
+CROSS-CHECKS
+==============================================================================
+  grouping: art_unit   queue lag: 16 quarters
+  treated units :  158   control units :  148
+  benchmark is approximately 311 and 133. Counts are NOT compared
+  against 3,667,653, which counts disposed applications on the
+  first-action clock and is a different object.
+
+==============================================================================
+pendency_days AGAINST disposition_date MINUS filing_date
+==============================================================================
+  mean pendency_days            :    1070.7
+  mean filing-to-disposition    :    1070.7
+  difference                    :      +0.0 days
+  The two agree, so pendency_days is filing to disposition and
+  the manuscript's open item about allowance dating is settled:
+  pendency is not dated from allowance.
+
+==============================================================================
+DISPOSITION COMPLETENESS BY FILING YEAR
+==============================================================================
+  A cohort must be essentially fully disposed or its allowance rate
+  is censored to whatever resolved first. The threshold is applied to
+  the whole quarter pooled across arms, so it is a uniform rule and
+  not a selection on the outcome.
+
+    year        filed     disposed     share
+    2001       138585       138347     99.8%
+    2002       144173       143966     99.9%
+    2003       143939       143717     99.8%
+    2004       144454       144351     99.9%
+    2005       146141       146101    100.0%
+    2006       150058       150026    100.0%
+    2007       152677       152638    100.0%
+    2008       148357       148324    100.0%
+    2009       141411       141366    100.0%
+    2010       153992       153962    100.0%
+    2011       158410       158347    100.0%
+    2012       164608       164557    100.0%
+    2013       175059       175017    100.0%
+    2014       182486       182426    100.0%
+    2015       182494       182380     99.9%
+    2016       185785       185632     99.9%
+    2017       192082       191847     99.9%
+    2018       193198       192539     99.7%
+    2019       195806       194316     99.2%
+    2020       192328       188145     97.8%
+    2021       194863       180839     92.8%   DROPPED
+    2022       196255       154313     78.6%   DROPPED
+    2023       199670       104451     52.3%   DROPPED
+    2024       143829        43528     30.3%   DROPPED
+    2025        41791         7236     17.3%   DROPPED
+    2026          438           13      3.0%   DROPPED
+
+  kept 81 of 102 cohort quarters at a 95% threshold
+
+==============================================================================
+DILUTION DIAGNOSTIC: SHARE FIRST-ACTIONED AFTER THE EVENT
+==============================================================================
+  By filing cohort year, among disposed applications with a first
+  action date. This is how exposed a cohort really was. It checks the
+  --queue-lag assumption and is NOT used as a regressor: regressing
+  on it would import the queue back into the estimate, which is the
+  error the first-action-within-H design made.
+
+    year     2007 trt     2007 ctl     2010 trt     2010 ctl
+    2001         0.0%         0.1%         0.0%         0.0%
+    2002         0.2%         0.1%         0.0%         0.0%
+    2003         1.0%         1.0%         0.0%         0.0%
+    2004         8.7%        14.9%         0.1%         0.1%
+    2005        39.1%        51.5%         0.3%         0.2%
+    2006        76.7%        82.3%         2.6%         1.9%
+    2007        97.6%        98.1%        19.5%        17.5%
+    2008       100.0%       100.0%        59.4%        56.5%
+    2009       100.0%       100.0%        90.0%        86.8%
+    2010       100.0%       100.0%        99.4%        98.9%
+    2011       100.0%       100.0%       100.0%       100.0%
+    2012       100.0%       100.0%       100.0%       100.0%
+    2013       100.0%       100.0%       100.0%       100.0%
+    2014       100.0%       100.0%       100.0%       100.0%
+    2015       100.0%       100.0%       100.0%       100.0%
+    2016       100.0%       100.0%       100.0%       100.0%
+    2017       100.0%       100.0%       100.0%       100.0%
+    2018       100.0%       100.0%       100.0%       100.0%
+    2019       100.0%       100.0%       100.0%       100.0%
+    2020       100.0%       100.0%       100.0%       100.0%
+    2021       100.0%       100.0%       100.0%       100.0%
+
+==============================================================================
+OUTCOME  allowance_rate   (granted among disposed)   grouping art_unit
+==============================================================================
+------------------------------------------------------------------------------
+  2007 bundle (decision + 72 FR 57526)
+------------------------------------------------------------------------------
+  reference cohort k = -16 (the queue lag)
+  window k in [-22, 10]
+  the post window closes the quarter before the next event
+  reference cohort already first-actioned after the event:
+    treated 1.6%   control 2.3%
+C:\Users\mobri\AppData\Local\Programs\Python\Python313\Lib\site-packages\cupy\_environment.py:215: UserWarning: CUDA path could not be detected. Set CUDA_PATH environment variable if CuPy fails to load.
+  warnings.warn(
+C:\Users\mobri\AppData\Local\Programs\Python\Python313\Lib\site-packages\pyfixest\estimation\formula\model_matrix.py:149: UserWarning: 3 singleton fixed effect(s) dropped from the model.
+  warnings.warn(
+  two-period ITT (cohorts k<=-16 against k>=0):
+    -0.0650  (se 0.0199, p 0.001)  on 4948 cells, 659005 applications
+    Dilution attenuates this toward zero, so a non-zero
+    estimate is a LOWER BOUND in magnitude and a zero is
+    uninformative.
+
+       k        coef        se    phase
+     -22     +0.0012    0.0135     lead
+     -21     +0.0040    0.0112     lead
+     -20     -0.0003    0.0097     lead
+     -19     +0.0020    0.0092     lead
+     -18     +0.0179    0.0086     lead
+     -17     +0.0028    0.0081     lead
+     -15     +0.0014    0.0081    trans
+     -14     -0.0053    0.0082    trans
+     -13     -0.0198    0.0092    trans
+     -12     -0.0289    0.0096    trans
+     -11     -0.0377    0.0102    trans
+     -10     -0.0435    0.0120    trans
+      -9     -0.0459    0.0121    trans
+      -8     -0.0474    0.0132    trans
+      -7     -0.0707    0.0142    trans
+      -6     -0.0861    0.0166    trans
+      -5     -0.0723    0.0160    trans
+      -4     -0.0703    0.0179    trans
+      -3     -0.0809    0.0187    trans
+      -2     -0.0690    0.0191    trans
+      -1     -0.0676    0.0199    trans
+       0     -0.0770    0.0192     post
+       1     -0.0643    0.0201     post
+       2     -0.0647    0.0198     post
+       3     -0.0464    0.0211     post
+       4     -0.0589    0.0201     post
+       5     -0.0588    0.0198     post
+       6     -0.0542    0.0198     post
+       7     -0.0584    0.0200     post
+       8     -0.0603    0.0200     post
+       9     -0.0627    0.0200     post
+      10     -0.0706    0.0207     post
+
+  PRE-TREND TEST on 6 leads (k < -16):
+    chi-square = 10.08 on 6 df   p = 0.1213
+    F = 1.68 on (6, 304) df, 305 clusters   p = 0.1254
+    On a decision outcome the capacity confound has no
+    mechanical route here, so this is an informative test.
+
+  POST-PATH FLATNESS on 11 quarters:
+    chi-square = 18.90 on 10 df   p = 0.0415
+    F = 1.89 on (10, 304) df, 305 clusters   p = 0.0460
+    Exposure still rises across the post window here as
+    older cohorts clear the queue, so unlike the
+    saturated design a rising path is expected and a
+    rejection is not by itself a defect.
+
+  ======================================================================
+  EXPOSURE LINE, FITTED BY GLS
+  ======================================================================
+    The design says the coefficient is proportional to
+    realized exposure and is zero at zero exposure, so
+    the intercept is the falsification target. This
+    regresses the COEFFICIENTS on exposure to recover a
+    slope and an intercept; exposure never enters the
+    outcome regression, so the error that defeated the
+    within-H design is not in play here.
+
+         k       coef         se   exposure      implied
+       -22    +0.0012     0.0135      0.002           --
+       -21    +0.0040     0.0112      0.002           --
+       -20    -0.0003     0.0097      0.002           --
+       -19    +0.0020     0.0092      0.004           --
+       -18    +0.0179     0.0086      0.007           --
+       -17    +0.0028     0.0081      0.010           --
+       -15    +0.0014     0.0081      0.029       +0.049
+       -14    -0.0053     0.0082      0.062       -0.086
+       -13    -0.0198     0.0092      0.098       -0.201
+       -12    -0.0289     0.0096      0.156       -0.185
+       -11    -0.0377     0.0102      0.233       -0.162
+       -10    -0.0435     0.0120      0.330       -0.132
+        -9    -0.0459     0.0121      0.442       -0.104
+        -8    -0.0474     0.0132      0.556       -0.085
+        -7    -0.0707     0.0142      0.648       -0.109
+        -6    -0.0861     0.0166      0.735       -0.117
+        -5    -0.0723     0.0160      0.810       -0.089
+        -4    -0.0703     0.0179      0.872       -0.081
+        -3    -0.0809     0.0187      0.927       -0.087
+        -2    -0.0690     0.0191      0.980       -0.070
+        -1    -0.0676     0.0199      0.999       -0.068
+         0    -0.0770     0.0192      1.000       -0.077
+         1    -0.0643     0.0201      1.000       -0.064
+         2    -0.0647     0.0198      1.000       -0.065
+         3    -0.0464     0.0211      1.000       -0.046
+         4    -0.0589     0.0201      1.000       -0.059
+         5    -0.0588     0.0198      1.000       -0.059
+         6    -0.0542     0.0198      1.000       -0.054
+         7    -0.0584     0.0200      1.000       -0.058
+         8    -0.0603     0.0200      1.000       -0.060
+         9    -0.0627     0.0200      1.000       -0.063
+        10    -0.0706     0.0207      1.000       -0.071
+
+    on all 32 quarters in the window
+      OLS  slope   -0.0644   intercept   -0.0055   R2  0.810
+      GLS  slope   -0.0856  (se 0.0155)  p 0.0000
+           intercept   +0.0045  (se 0.0055)  p 0.4141
+           intercept 95% CI [-0.0063, +0.0153]
+
+      PROPORTIONALITY TEST, which the design
+      asserts and can fail:
+        F(30, 304) = 2.117   p = 0.0009
+        REJECTED. The coefficients do not lie
+        on a line through the exposure
+        schedule, which withdraws the
+        exposure argument rather than
+        refining it. Do not report the slope
+        as an effect at full exposure.
+
+    EXPOSURE-FLOOR LADDER: is the rejection real or
+    is it the near-zero quarters?
+        floor     n      slope        se  intercept        se    prop p    curv p
+         0.00    32    -0.0856    0.0155    +0.0045    0.0055    0.0009    0.0068
+         0.05    25    -0.0835    0.0164    -0.0011    0.0071    0.0041    0.0735
+         0.10    23    -0.0799    0.0166    -0.0099    0.0086    0.0049    0.3004
+         0.25    21    -0.0816    0.0199    -0.0084    0.0127    0.0023    0.1007
+         0.50    19    -0.0834    0.0252    -0.0086    0.0182    0.0012    0.0004
+
+      Read the ladder, not any one row. If the
+      proportionality p rises above 0.05 as the floor
+      rises while the slope and intercept hold still,
+      the rejection at floor 0.00 was the near-zero
+      quarters and the claim to report is
+      proportionality over the measurable range, with
+      the floor stated. If it rejects at every floor,
+      the dose-response is not linear and the slope
+      must not be reported as an effect at full
+      exposure. If the SLOPE itself moves across
+      floors, no single slope summarises this margin.
+      The INTERCEPT is the falsification target and
+      should not depend on the floor at all; if it
+      wanders, that matters more than any p here.
+
+      READ 'curv p' ALONGSIDE 'prop p'. Flooring
+      shortens the retained exposure range, and a
+      smooth curve over a short range is nearly a
+      straight line, so a bare non-rejection of
+      proportionality at a high floor is weak on its
+      own. 'curv p' fits a quadratic in exposure and
+      tests its coefficient, which asks the curvature
+      question directly and loses power rather than
+      meaning as the floor rises. Proportionality
+      recovering while curvature stays rejected means
+      the dose-response is curved and the floor was
+      hiding it, not the other way round.
+
+    TWO-EVENT EXPOSURE PLANE
+      b = a + s07*x07 + s10*x10, fitted by GLS.
+      s07 is this event's effect at full exposure
+      HOLDING the other event fixed, s10 the other
+      event's incremental response, and the intercept
+      is still the April decision at zero exposure to
+      both. Appendix B.5 says the second event is not
+      estimable on this clock; that is true of a
+      separate event study, which needs a clean
+      unexposed reference cohort, and not of this
+      estimator, which needs only that the two
+      schedules not be collinear.
+
+      identification, measured not assumed:
+        x07 spans 0.998   x10 spans 0.995
+        VIF 2.04 and 2.04   condition number 5.9
+        quarters with x07 saturated: 11, across which x10 still spans 0.676
+        That saturation spread IS the identifying
+        variation. If it were zero the fit would
+        not be reported.
+
+        intercept (decision)     +0.0042  (se 0.0055)  p 0.4500
+                               95% CI [-0.0067, +0.0150]
+        s07 at full exposure     -0.0961  (se 0.0158)  p 0.0000
+                               95% CI [-0.1272, -0.0650]
+        s10 incremental          +0.0323  (se 0.0099)  p 0.0012
+                               95% CI [+0.0128, +0.0518]
+
+        one-regressor slope was -0.0856; s07 is -0.0961
+        DID THE OMISSION MATTER? test s10 = 0:
+          t = +3.264   p = 0.0012
+          YES. The one-regressor slope was a
+          blend of two responses, and the
+          published figure should be replaced
+          by s07.
+          Note what this does NOT settle: a
+          smooth omitted schedule is absorbed
+          by a line and does not by itself
+          produce a proportionality rejection,
+          so s10 being non-zero corrects the
+          SLOPE and not the fit.
+
+        fit of the plane: F(29, 304) = 1.823   p = 0.0073
+        curvature in x07 with x10 present: p = 0.0068
+        Compare with the ladder's curv p. A
+        smooth omitted schedule does not create
+        curvature, so this is not expected to
+        move much; if it does, the two
+        schedules were interacting.
+
+          floor     n        s07        se        s10        se     fit p
+           0.00    32    -0.0961    0.0158    +0.0323    0.0099    0.0073
+           0.05    25    -0.0924    0.0166    +0.0305    0.0101    0.0269
+           0.10    23    -0.0893    0.0169    +0.0303    0.0101    0.0322
+           0.25    21    -0.0935    0.0203    +0.0305    0.0102    0.0169
+           0.50    19    -0.1038    0.0261    +0.0313    0.0104    0.0102
+
+        Read s07 down this ladder. If it holds
+        still where the one-regressor slope
+        drifted, the drift was the omitted
+        schedule and s07 is the number B.4
+        should carry.
+
+
+    PROVENANCE: the published bands, rebuilt as
+    linear combinations L b with Var = L V L'.
+    These numbers are in Appendix B.4 but in no
+    script, so this is the first time they can
+    be regenerated rather than retyped.
+      band                n       coef         se
+      2002-2003           6    +0.0046     0.0082
+      2004                4    -0.0132     0.0071
+      2005                4    -0.0436     0.0106
+      2006                4    -0.0749     0.0151
+      2007Q1-Q3           4    -0.0736     0.0186
+      2008 onward        10    -0.0599     0.0191
+      published, in the same order:
+        +0.0014  -0.0056  -0.0233  -0.0541  -0.0631  -0.0631
+      (B.4 labels the first band 2002Q2-2003Q3;
+      this forms whole filing years 2002-2003,
+      so a small gap there is the quarter
+      boundary and not a failure to reproduce.)
+      A band that misses means the published
+      figure cannot be regenerated. Replace it
+      with the per-quarter GLS fit above rather
+      than reconciling an unrecorded hand fit.
+
+
+------------------------------------------------------------------------------
+  2010 update (75 FR 53643)
+------------------------------------------------------------------------------
+  reference cohort k = -16 (the queue lag)
+  window k in [-11, 20]
+  the lead window starts at the earlier event's quarter
+  reference cohort already first-actioned after the event:
+    treated nan%   control nan%
+  NOT ESTIMABLE: 0 lead and 21 post quarter(s), and the reference is absent.
+
+==============================================================================
+OUTCOME  mean_log_pendency   (mean log pendency_days)   grouping art_unit
+==============================================================================
+  A TIMING outcome, exposed to the same examiner-capacity
+  confound that defeated the first-action-within-H design.
+  Read the pre-trend test before the point estimate.
+
+------------------------------------------------------------------------------
+  2007 bundle (decision + 72 FR 57526)
+------------------------------------------------------------------------------
+  reference cohort k = -16 (the queue lag)
+  window k in [-22, 10]
+  the post window closes the quarter before the next event
+  reference cohort already first-actioned after the event:
+    treated 1.6%   control 2.3%
+C:\Users\mobri\AppData\Local\Programs\Python\Python313\Lib\site-packages\pyfixest\estimation\formula\model_matrix.py:149: UserWarning: 3 singleton fixed effect(s) dropped from the model.
+  warnings.warn(
+  two-period ITT (cohorts k<=-16 against k>=0):
+    +0.2218  (se 0.0507, p 0.000)  on 4948 cells, 658754 applications
+    Dilution attenuates this toward zero, so a non-zero
+    estimate is a LOWER BOUND in magnitude and a zero is
+    uninformative.
+
+       k        coef        se    phase
+     -22     +0.0026    0.0272     lead
+     -21     -0.0053    0.0233     lead
+     -20     +0.0006    0.0199     lead
+     -19     -0.0117    0.0169     lead
+     -18     -0.0187    0.0139     lead
+     -17     +0.0031    0.0092     lead
+     -15     +0.0167    0.0100    trans
+     -14     +0.0290    0.0123    trans
+     -13     +0.0236    0.0152    trans
+     -12     +0.0438    0.0178    trans
+     -11     +0.0681    0.0214    trans
+     -10     +0.0728    0.0252    trans
+      -9     +0.0970    0.0287    trans
+      -8     +0.0951    0.0341    trans
+      -7     +0.1092    0.0402    trans
+      -6     +0.1287    0.0437    trans
+      -5     +0.1251    0.0494    trans
+      -4     +0.1520    0.0541    trans
+      -3     +0.1615    0.0577    trans
+      -2     +0.1790    0.0598    trans
+      -1     +0.1808    0.0623    trans
+       0     +0.1873    0.0627     post
+       1     +0.2065    0.0638     post
+       2     +0.2218    0.0617     post
+       3     +0.2329    0.0611     post
+       4     +0.2307    0.0581     post
+       5     +0.2461    0.0563     post
+       6     +0.2526    0.0532     post
+       7     +0.2727    0.0530     post
+       8     +0.2683    0.0518     post
+       9     +0.2679    0.0513     post
+      10     +0.2559    0.0490     post
+
+  PRE-TREND TEST on 6 leads (k < -16):
+    chi-square = 8.23 on 6 df   p = 0.2220
+    F = 1.37 on (6, 304) df, 305 clusters   p = 0.2259
+    On a timing outcome a rejection means the capacity
+    confound reaches this clock too.
+
+  POST-PATH FLATNESS on 11 quarters:
+    chi-square = 27.77 on 10 df   p = 0.0020
+    F = 2.78 on (10, 304) df, 305 clusters   p = 0.0027
+    Exposure still rises across the post window here as
+    older cohorts clear the queue, so unlike the
+    saturated design a rising path is expected and a
+    rejection is not by itself a defect.
+
+  ======================================================================
+  EXPOSURE LINE, FITTED BY GLS
+  ======================================================================
+    The design says the coefficient is proportional to
+    realized exposure and is zero at zero exposure, so
+    the intercept is the falsification target. This
+    regresses the COEFFICIENTS on exposure to recover a
+    slope and an intercept; exposure never enters the
+    outcome regression, so the error that defeated the
+    within-H design is not in play here.
+
+         k       coef         se   exposure      implied
+       -22    +0.0026     0.0272      0.002           --
+       -21    -0.0053     0.0233      0.002           --
+       -20    +0.0006     0.0199      0.002           --
+       -19    -0.0117     0.0169      0.004           --
+       -18    -0.0187     0.0139      0.007           --
+       -17    +0.0031     0.0092      0.010           --
+       -15    +0.0167     0.0100      0.029       +0.579
+       -14    +0.0290     0.0123      0.062       +0.469
+       -13    +0.0236     0.0152      0.098       +0.240
+       -12    +0.0438     0.0178      0.156       +0.280
+       -11    +0.0681     0.0214      0.233       +0.292
+       -10    +0.0728     0.0252      0.330       +0.221
+        -9    +0.0970     0.0287      0.442       +0.219
+        -8    +0.0951     0.0341      0.556       +0.171
+        -7    +0.1092     0.0402      0.648       +0.169
+        -6    +0.1287     0.0437      0.735       +0.175
+        -5    +0.1251     0.0494      0.810       +0.154
+        -4    +0.1520     0.0541      0.872       +0.174
+        -3    +0.1615     0.0577      0.927       +0.174
+        -2    +0.1790     0.0598      0.980       +0.183
+        -1    +0.1808     0.0623      0.999       +0.181
+         0    +0.1873     0.0627      1.000       +0.187
+         1    +0.2065     0.0638      1.000       +0.206
+         2    +0.2218     0.0617      1.000       +0.222
+         3    +0.2329     0.0611      1.000       +0.233
+         4    +0.2307     0.0581      1.000       +0.231
+         5    +0.2461     0.0563      1.000       +0.246
+         6    +0.2526     0.0532      1.000       +0.253
+         7    +0.2727     0.0530      1.000       +0.273
+         8    +0.2683     0.0518      1.000       +0.268
+         9    +0.2679     0.0513      1.000       +0.268
+        10    +0.2559     0.0490      1.000       +0.256
+
+    on all 32 quarters in the window
+      OLS  slope   +0.2224   intercept   -0.0034   R2  0.919
+      GLS  slope   +0.2107  (se 0.0333)  p 0.0000
+           intercept   +0.0081  (se 0.0058)  p 0.1632
+           intercept 95% CI [-0.0033, +0.0196]
+
+      PROPORTIONALITY TEST, which the design
+      asserts and can fail:
+        F(30, 304) = 2.098   p = 0.0010
+        REJECTED. The coefficients do not lie
+        on a line through the exposure
+        schedule, which withdraws the
+        exposure argument rather than
+        refining it. Do not report the slope
+        as an effect at full exposure.
+
+    EXPOSURE-FLOOR LADDER: is the rejection real or
+    is it the near-zero quarters?
+        floor     n      slope        se  intercept        se    prop p    curv p
+         0.00    32    +0.2107    0.0333    +0.0081    0.0058    0.0010    0.1968
+         0.05    25    +0.2457    0.0378    +0.0110    0.0115    0.0034    0.1233
+         0.10    23    +0.2291    0.0390    +0.0272    0.0154    0.0044    0.2754
+         0.25    21    +0.2082    0.0421    +0.0459    0.0198    0.0048    0.9597
+         0.50    19    +0.1898    0.0587    +0.0436    0.0337    0.0110    0.9299
+
+      Read the ladder, not any one row. If the
+      proportionality p rises above 0.05 as the floor
+      rises while the slope and intercept hold still,
+      the rejection at floor 0.00 was the near-zero
+      quarters and the claim to report is
+      proportionality over the measurable range, with
+      the floor stated. If it rejects at every floor,
+      the dose-response is not linear and the slope
+      must not be reported as an effect at full
+      exposure. If the SLOPE itself moves across
+      floors, no single slope summarises this margin.
+      The INTERCEPT is the falsification target and
+      should not depend on the floor at all; if it
+      wanders, that matters more than any p here.
+
+      READ 'curv p' ALONGSIDE 'prop p'. Flooring
+      shortens the retained exposure range, and a
+      smooth curve over a short range is nearly a
+      straight line, so a bare non-rejection of
+      proportionality at a high floor is weak on its
+      own. 'curv p' fits a quadratic in exposure and
+      tests its coefficient, which asks the curvature
+      question directly and loses power rather than
+      meaning as the floor rises. Proportionality
+      recovering while curvature stays rejected means
+      the dose-response is curved and the floor was
+      hiding it, not the other way round.
+
+    TWO-EVENT EXPOSURE PLANE
+      b = a + s07*x07 + s10*x10, fitted by GLS.
+      s07 is this event's effect at full exposure
+      HOLDING the other event fixed, s10 the other
+      event's incremental response, and the intercept
+      is still the April decision at zero exposure to
+      both. Appendix B.5 says the second event is not
+      estimable on this clock; that is true of a
+      separate event study, which needs a clean
+      unexposed reference cohort, and not of this
+      estimator, which needs only that the two
+      schedules not be collinear.
+
+      identification, measured not assumed:
+        x07 spans 0.998   x10 spans 0.995
+        VIF 2.04 and 2.04   condition number 5.9
+        quarters with x07 saturated: 11, across which x10 still spans 0.676
+        That saturation spread IS the identifying
+        variation. If it were zero the fit would
+        not be reported.
+
+        intercept (decision)     +0.0088  (se 0.0058)  p 0.1296
+                               95% CI [-0.0026, +0.0203]
+        s07 at full exposure     +0.1494  (se 0.0389)  p 0.0002
+                               95% CI [+0.0728, +0.2261]
+        s10 incremental          +0.0782  (se 0.0258)  p 0.0026
+                               95% CI [+0.0275, +0.1289]
+
+        one-regressor slope was +0.2107; s07 is +0.1494
+        DID THE OMISSION MATTER? test s10 = 0:
+          t = +3.036   p = 0.0026
+          YES. The one-regressor slope was a
+          blend of two responses, and the
+          published figure should be replaced
+          by s07.
+          Note what this does NOT settle: a
+          smooth omitted schedule is absorbed
+          by a line and does not by itself
+          produce a proportionality rejection,
+          so s10 being non-zero corrects the
+          SLOPE and not the fit.
+
+        fit of the plane: F(29, 304) = 1.852   p = 0.0060
+        curvature in x07 with x10 present: p = 0.1968
+        Compare with the ladder's curv p. A
+        smooth omitted schedule does not create
+        curvature, so this is not expected to
+        move much; if it does, the two
+        schedules were interacting.
+
+          floor     n        s07        se        s10        se     fit p
+           0.00    32    +0.1494    0.0389    +0.0782    0.0258    0.0060
+           0.05    25    +0.1778    0.0436    +0.0827    0.0264    0.0262
+           0.10    23    +0.1474    0.0459    +0.0921    0.0272    0.0516
+           0.25    21    +0.1361    0.0472    +0.0943    0.0281    0.0586
+           0.50    19    +0.1253    0.0618    +0.0945    0.0281    0.1283
+
+        Read s07 down this ladder. If it holds
+        still where the one-regressor slope
+        drifted, the drift was the omitted
+        schedule and s07 is the number B.4
+        should carry.
+
+
+    PROVENANCE: the published bands, rebuilt as
+    linear combinations L b with Var = L V L'.
+    These numbers are in Appendix B.4 but in no
+    script, so this is the first time they can
+    be regenerated rather than retyped.
+      band                n       coef         se
+      2002-2003           6    -0.0049     0.0166
+      2004                4    +0.0283     0.0125
+      2005                4    +0.0832     0.0262
+      2006                4    +0.1287     0.0461
+      2007Q1-Q3           4    +0.1772     0.0603
+      2008 onward        10    +0.2455     0.0548
+      published, in the same order:
+        +0.0014  -0.0056  -0.0233  -0.0541  -0.0631  -0.0631
+      (B.4 labels the first band 2002Q2-2003Q3;
+      this forms whole filing years 2002-2003,
+      so a small gap there is the quarter
+      boundary and not a failure to reproduce.)
+      A band that misses means the published
+      figure cannot be regenerated. Replace it
+      with the per-quarter GLS fit above rather
+      than reconciling an unrecorded hand fit.
+
+
+------------------------------------------------------------------------------
+  2010 update (75 FR 53643)
+------------------------------------------------------------------------------
+  reference cohort k = -16 (the queue lag)
+  window k in [-11, 20]
+  the lead window starts at the earlier event's quarter
+  reference cohort already first-actioned after the event:
+    treated nan%   control nan%
+  NOT ESTIMABLE: 0 lead and 21 post quarter(s), and the reference is absent.
+
+==============================================================================
+OUTCOME  mean_log_duration   (mean log filing-to-disposition)   grouping art_unit
+==============================================================================
+  NOTE: this margin is the same quantity as
+  mean_log_pendency above. The cross-check at the top of this
+  run shows pendency_days equals disposition minus filing to
+  0.0 days, so the two outcomes compute one thing twice and
+  their agreement is an identity, not corroboration. Nothing
+  in the manuscript cites both.
+
+  A TIMING outcome, exposed to the same examiner-capacity
+  confound that defeated the first-action-within-H design.
+  Read the pre-trend test before the point estimate.
+
+------------------------------------------------------------------------------
+  2007 bundle (decision + 72 FR 57526)
+------------------------------------------------------------------------------
+  reference cohort k = -16 (the queue lag)
+  window k in [-22, 10]
+  the post window closes the quarter before the next event
+  reference cohort already first-actioned after the event:
+    treated 1.6%   control 2.3%
+C:\Users\mobri\AppData\Local\Programs\Python\Python313\Lib\site-packages\pyfixest\estimation\formula\model_matrix.py:149: UserWarning: 3 singleton fixed effect(s) dropped from the model.
+  warnings.warn(
+  two-period ITT (cohorts k<=-16 against k>=0):
+    +0.2218  (se 0.0507, p 0.000)  on 4948 cells, 658754 applications
+    Dilution attenuates this toward zero, so a non-zero
+    estimate is a LOWER BOUND in magnitude and a zero is
+    uninformative.
+
+       k        coef        se    phase
+     -22     +0.0026    0.0272     lead
+     -21     -0.0053    0.0233     lead
+     -20     +0.0006    0.0199     lead
+     -19     -0.0117    0.0169     lead
+     -18     -0.0187    0.0139     lead
+     -17     +0.0031    0.0092     lead
+     -15     +0.0167    0.0100    trans
+     -14     +0.0290    0.0123    trans
+     -13     +0.0236    0.0152    trans
+     -12     +0.0438    0.0178    trans
+     -11     +0.0681    0.0214    trans
+     -10     +0.0728    0.0252    trans
+      -9     +0.0970    0.0287    trans
+      -8     +0.0951    0.0341    trans
+      -7     +0.1092    0.0402    trans
+      -6     +0.1287    0.0437    trans
+      -5     +0.1251    0.0494    trans
+      -4     +0.1520    0.0541    trans
+      -3     +0.1615    0.0577    trans
+      -2     +0.1790    0.0598    trans
+      -1     +0.1808    0.0623    trans
+       0     +0.1873    0.0627     post
+       1     +0.2065    0.0638     post
+       2     +0.2218    0.0617     post
+       3     +0.2329    0.0611     post
+       4     +0.2307    0.0581     post
+       5     +0.2461    0.0563     post
+       6     +0.2526    0.0532     post
+       7     +0.2727    0.0530     post
+       8     +0.2683    0.0518     post
+       9     +0.2679    0.0513     post
+      10     +0.2559    0.0490     post
+
+  PRE-TREND TEST on 6 leads (k < -16):
+    chi-square = 8.23 on 6 df   p = 0.2220
+    F = 1.37 on (6, 304) df, 305 clusters   p = 0.2259
+    On a timing outcome a rejection means the capacity
+    confound reaches this clock too.
+
+  POST-PATH FLATNESS on 11 quarters:
+    chi-square = 27.77 on 10 df   p = 0.0020
+    F = 2.78 on (10, 304) df, 305 clusters   p = 0.0027
+    Exposure still rises across the post window here as
+    older cohorts clear the queue, so unlike the
+    saturated design a rising path is expected and a
+    rejection is not by itself a defect.
+
+  ======================================================================
+  EXPOSURE LINE, FITTED BY GLS
+  ======================================================================
+    The design says the coefficient is proportional to
+    realized exposure and is zero at zero exposure, so
+    the intercept is the falsification target. This
+    regresses the COEFFICIENTS on exposure to recover a
+    slope and an intercept; exposure never enters the
+    outcome regression, so the error that defeated the
+    within-H design is not in play here.
+
+         k       coef         se   exposure      implied
+       -22    +0.0026     0.0272      0.002           --
+       -21    -0.0053     0.0233      0.002           --
+       -20    +0.0006     0.0199      0.002           --
+       -19    -0.0117     0.0169      0.004           --
+       -18    -0.0187     0.0139      0.007           --
+       -17    +0.0031     0.0092      0.010           --
+       -15    +0.0167     0.0100      0.029       +0.579
+       -14    +0.0290     0.0123      0.062       +0.469
+       -13    +0.0236     0.0152      0.098       +0.240
+       -12    +0.0438     0.0178      0.156       +0.280
+       -11    +0.0681     0.0214      0.233       +0.292
+       -10    +0.0728     0.0252      0.330       +0.221
+        -9    +0.0970     0.0287      0.442       +0.219
+        -8    +0.0951     0.0341      0.556       +0.171
+        -7    +0.1092     0.0402      0.648       +0.169
+        -6    +0.1287     0.0437      0.735       +0.175
+        -5    +0.1251     0.0494      0.810       +0.154
+        -4    +0.1520     0.0541      0.872       +0.174
+        -3    +0.1615     0.0577      0.927       +0.174
+        -2    +0.1790     0.0598      0.980       +0.183
+        -1    +0.1808     0.0623      0.999       +0.181
+         0    +0.1873     0.0627      1.000       +0.187
+         1    +0.2065     0.0638      1.000       +0.206
+         2    +0.2218     0.0617      1.000       +0.222
+         3    +0.2329     0.0611      1.000       +0.233
+         4    +0.2307     0.0581      1.000       +0.231
+         5    +0.2461     0.0563      1.000       +0.246
+         6    +0.2526     0.0532      1.000       +0.253
+         7    +0.2727     0.0530      1.000       +0.273
+         8    +0.2683     0.0518      1.000       +0.268
+         9    +0.2679     0.0513      1.000       +0.268
+        10    +0.2559     0.0490      1.000       +0.256
+
+    on all 32 quarters in the window
+      OLS  slope   +0.2224   intercept   -0.0034   R2  0.919
+      GLS  slope   +0.2107  (se 0.0333)  p 0.0000
+           intercept   +0.0081  (se 0.0058)  p 0.1632
+           intercept 95% CI [-0.0033, +0.0196]
+
+      PROPORTIONALITY TEST, which the design
+      asserts and can fail:
+        F(30, 304) = 2.098   p = 0.0010
+        REJECTED. The coefficients do not lie
+        on a line through the exposure
+        schedule, which withdraws the
+        exposure argument rather than
+        refining it. Do not report the slope
+        as an effect at full exposure.
+
+    EXPOSURE-FLOOR LADDER: is the rejection real or
+    is it the near-zero quarters?
+        floor     n      slope        se  intercept        se    prop p    curv p
+         0.00    32    +0.2107    0.0333    +0.0081    0.0058    0.0010    0.1968
+         0.05    25    +0.2457    0.0378    +0.0110    0.0115    0.0034    0.1233
+         0.10    23    +0.2291    0.0390    +0.0272    0.0154    0.0044    0.2754
+         0.25    21    +0.2082    0.0421    +0.0459    0.0198    0.0048    0.9597
+         0.50    19    +0.1898    0.0587    +0.0436    0.0337    0.0110    0.9299
+
+      Read the ladder, not any one row. If the
+      proportionality p rises above 0.05 as the floor
+      rises while the slope and intercept hold still,
+      the rejection at floor 0.00 was the near-zero
+      quarters and the claim to report is
+      proportionality over the measurable range, with
+      the floor stated. If it rejects at every floor,
+      the dose-response is not linear and the slope
+      must not be reported as an effect at full
+      exposure. If the SLOPE itself moves across
+      floors, no single slope summarises this margin.
+      The INTERCEPT is the falsification target and
+      should not depend on the floor at all; if it
+      wanders, that matters more than any p here.
+
+      READ 'curv p' ALONGSIDE 'prop p'. Flooring
+      shortens the retained exposure range, and a
+      smooth curve over a short range is nearly a
+      straight line, so a bare non-rejection of
+      proportionality at a high floor is weak on its
+      own. 'curv p' fits a quadratic in exposure and
+      tests its coefficient, which asks the curvature
+      question directly and loses power rather than
+      meaning as the floor rises. Proportionality
+      recovering while curvature stays rejected means
+      the dose-response is curved and the floor was
+      hiding it, not the other way round.
+
+    TWO-EVENT EXPOSURE PLANE
+      b = a + s07*x07 + s10*x10, fitted by GLS.
+      s07 is this event's effect at full exposure
+      HOLDING the other event fixed, s10 the other
+      event's incremental response, and the intercept
+      is still the April decision at zero exposure to
+      both. Appendix B.5 says the second event is not
+      estimable on this clock; that is true of a
+      separate event study, which needs a clean
+      unexposed reference cohort, and not of this
+      estimator, which needs only that the two
+      schedules not be collinear.
+
+      identification, measured not assumed:
+        x07 spans 0.998   x10 spans 0.995
+        VIF 2.04 and 2.04   condition number 5.9
+        quarters with x07 saturated: 11, across which x10 still spans 0.676
+        That saturation spread IS the identifying
+        variation. If it were zero the fit would
+        not be reported.
+
+        intercept (decision)     +0.0088  (se 0.0058)  p 0.1296
+                               95% CI [-0.0026, +0.0203]
+        s07 at full exposure     +0.1494  (se 0.0389)  p 0.0002
+                               95% CI [+0.0728, +0.2261]
+        s10 incremental          +0.0782  (se 0.0258)  p 0.0026
+                               95% CI [+0.0275, +0.1289]
+
+        one-regressor slope was +0.2107; s07 is +0.1494
+        DID THE OMISSION MATTER? test s10 = 0:
+          t = +3.036   p = 0.0026
+          YES. The one-regressor slope was a
+          blend of two responses, and the
+          published figure should be replaced
+          by s07.
+          Note what this does NOT settle: a
+          smooth omitted schedule is absorbed
+          by a line and does not by itself
+          produce a proportionality rejection,
+          so s10 being non-zero corrects the
+          SLOPE and not the fit.
+
+        fit of the plane: F(29, 304) = 1.852   p = 0.0060
+        curvature in x07 with x10 present: p = 0.1968
+        Compare with the ladder's curv p. A
+        smooth omitted schedule does not create
+        curvature, so this is not expected to
+        move much; if it does, the two
+        schedules were interacting.
+
+          floor     n        s07        se        s10        se     fit p
+           0.00    32    +0.1494    0.0389    +0.0782    0.0258    0.0060
+           0.05    25    +0.1778    0.0436    +0.0827    0.0264    0.0262
+           0.10    23    +0.1474    0.0459    +0.0921    0.0272    0.0516
+           0.25    21    +0.1361    0.0472    +0.0943    0.0281    0.0586
+           0.50    19    +0.1253    0.0618    +0.0945    0.0281    0.1283
+
+        Read s07 down this ladder. If it holds
+        still where the one-regressor slope
+        drifted, the drift was the omitted
+        schedule and s07 is the number B.4
+        should carry.
+
+
+    PROVENANCE: the published bands, rebuilt as
+    linear combinations L b with Var = L V L'.
+    These numbers are in Appendix B.4 but in no
+    script, so this is the first time they can
+    be regenerated rather than retyped.
+      band                n       coef         se
+      2002-2003           6    -0.0049     0.0166
+      2004                4    +0.0283     0.0125
+      2005                4    +0.0832     0.0262
+      2006                4    +0.1287     0.0461
+      2007Q1-Q3           4    +0.1772     0.0603
+      2008 onward        10    +0.2455     0.0548
+      published, in the same order:
+        +0.0014  -0.0056  -0.0233  -0.0541  -0.0631  -0.0631
+      (B.4 labels the first band 2002Q2-2003Q3;
+      this forms whole filing years 2002-2003,
+      so a small gap there is the quarter
+      boundary and not a failure to reproduce.)
+      A band that misses means the published
+      figure cannot be regenerated. Replace it
+      with the per-quarter GLS fit above rather
+      than reconciling an unrecorded hand fit.
+
+
+------------------------------------------------------------------------------
+  2010 update (75 FR 53643)
+------------------------------------------------------------------------------
+  reference cohort k = -16 (the queue lag)
+  window k in [-11, 20]
+  the lead window starts at the earlier event's quarter
+  reference cohort already first-actioned after the event:
+    treated nan%   control nan%
+  NOT ESTIMABLE: 0 lead and 21 post quarter(s), and the reference is absent.
+
+==============================================================================
+OUTCOME  mean_oa_rounds   (mean n_office_actions)   grouping art_unit
+==============================================================================
+------------------------------------------------------------------------------
+  2007 bundle (decision + 72 FR 57526)
+------------------------------------------------------------------------------
+  reference cohort k = -16 (the queue lag)
+  window k in [-22, 10]
+  the post window closes the quarter before the next event
+  reference cohort already first-actioned after the event:
+    treated 1.6%   control 2.3%
+C:\Users\mobri\AppData\Local\Programs\Python\Python313\Lib\site-packages\pyfixest\estimation\formula\model_matrix.py:149: UserWarning: 3 singleton fixed effect(s) dropped from the model.
+  warnings.warn(
+  two-period ITT (cohorts k<=-16 against k>=0):
+    +0.2505  (se 0.1307, p 0.056)  on 4948 cells, 659005 applications
+    Dilution attenuates this toward zero, so a non-zero
+    estimate is a LOWER BOUND in magnitude and a zero is
+    uninformative.
+
+       k        coef        se    phase
+     -22     +0.0856    0.0689     lead
+     -21     +0.0987    0.0599     lead
+     -20     +0.0598    0.0488     lead
+     -19     -0.0103    0.0423     lead
+     -18     -0.0137    0.0386     lead
+     -17     +0.0065    0.0316     lead
+     -15     +0.0292    0.0305    trans
+     -14     +0.0230    0.0451    trans
+     -13     +0.0295    0.0665    trans
+     -12     +0.0661    0.0859    trans
+     -11     +0.1382    0.1116    trans
+     -10     +0.1194    0.1399    trans
+      -9     +0.1575    0.1538    trans
+      -8     +0.1530    0.1738    trans
+      -7     +0.2122    0.1775    trans
+      -6     +0.2679    0.1842    trans
+      -5     +0.2534    0.1876    trans
+      -4     +0.2551    0.1906    trans
+      -3     +0.3083    0.1810    trans
+      -2     +0.3164    0.1770    trans
+      -1     +0.3148    0.1730    trans
+       0     +0.3523    0.1664     post
+       1     +0.3096    0.1611     post
+       2     +0.3330    0.1533     post
+       3     +0.3077    0.1563     post
+       4     +0.3116    0.1491     post
+       5     +0.3735    0.1430     post
+       6     +0.3556    0.1374     post
+       7     +0.3321    0.1379     post
+       8     +0.3688    0.1343     post
+       9     +0.3827    0.1378     post
+      10     +0.3680    0.1330     post
+
+  PRE-TREND TEST on 6 leads (k < -16):
+    chi-square = 9.22 on 6 df   p = 0.1616
+    F = 1.54 on (6, 304) df, 305 clusters   p = 0.1657
+    On a decision outcome the capacity confound has no
+    mechanical route here, so this is an informative test.
+
+  POST-PATH FLATNESS on 11 quarters:
+    chi-square = 12.41 on 10 df   p = 0.2584
+    F = 1.24 on (10, 304) df, 305 clusters   p = 0.2639
+    Exposure still rises across the post window here as
+    older cohorts clear the queue, so unlike the
+    saturated design a rising path is expected and a
+    rejection is not by itself a defect.
+
+  ======================================================================
+  EXPOSURE LINE, FITTED BY GLS
+  ======================================================================
+    The design says the coefficient is proportional to
+    realized exposure and is zero at zero exposure, so
+    the intercept is the falsification target. This
+    regresses the COEFFICIENTS on exposure to recover a
+    slope and an intercept; exposure never enters the
+    outcome regression, so the error that defeated the
+    within-H design is not in play here.
+
+         k       coef         se   exposure      implied
+       -22    +0.0856     0.0689      0.002           --
+       -21    +0.0987     0.0599      0.002           --
+       -20    +0.0598     0.0488      0.002           --
+       -19    -0.0103     0.0423      0.004           --
+       -18    -0.0137     0.0386      0.007           --
+       -17    +0.0065     0.0316      0.010           --
+       -15    +0.0292     0.0305      0.029       +1.013
+       -14    +0.0230     0.0451      0.062       +0.372
+       -13    +0.0295     0.0665      0.098       +0.300
+       -12    +0.0661     0.0859      0.156       +0.423
+       -11    +0.1382     0.1116      0.233       +0.593
+       -10    +0.1194     0.1399      0.330       +0.362
+        -9    +0.1575     0.1538      0.442       +0.356
+        -8    +0.1530     0.1738      0.556       +0.275
+        -7    +0.2122     0.1775      0.648       +0.327
+        -6    +0.2679     0.1842      0.735       +0.364
+        -5    +0.2534     0.1876      0.810       +0.313
+        -4    +0.2551     0.1906      0.872       +0.293
+        -3    +0.3083     0.1810      0.927       +0.332
+        -2    +0.3164     0.1770      0.980       +0.323
+        -1    +0.3148     0.1730      0.999       +0.315
+         0    +0.3523     0.1664      1.000       +0.352
+         1    +0.3096     0.1611      1.000       +0.310
+         2    +0.3330     0.1533      1.000       +0.333
+         3    +0.3077     0.1563      1.000       +0.308
+         4    +0.3116     0.1491      1.000       +0.312
+         5    +0.3735     0.1430      1.000       +0.374
+         6    +0.3556     0.1374      1.000       +0.356
+         7    +0.3321     0.1379      1.000       +0.332
+         8    +0.3688     0.1343      1.000       +0.369
+         9    +0.3827     0.1378      1.000       +0.383
+        10    +0.3680     0.1330      1.000       +0.368
+
+    on all 32 quarters in the window
+      OLS  slope   +0.3090   intercept   +0.0257   R2  0.948
+      GLS  slope   +0.3201  (se 0.0803)  p 0.0001
+           intercept   +0.0088  (se 0.0200)  p 0.6600
+           intercept 95% CI [-0.0306, +0.0482]
+
+      PROPORTIONALITY TEST, which the design
+      asserts and can fail:
+        F(30, 304) = 1.320   p = 0.1280
+        Not rejected. The exposure argument
+        survives a test it could have failed.
+
+    EXPOSURE-FLOOR LADDER: is the rejection real or
+    is it the near-zero quarters?
+        floor     n      slope        se  intercept        se    prop p    curv p
+         0.00    32    +0.3201    0.0803    +0.0088    0.0200    0.1280    0.8639
+         0.05    25    +0.3750    0.0942    +0.0181    0.0352    0.4434    0.7905
+         0.10    23    +0.3711    0.0946    +0.0638    0.0471    0.4748    0.9289
+         0.25    21    +0.3923    0.0981    +0.0851    0.0684    0.4946    0.9701
+         0.50    19    +0.4476    0.1266    +0.0109    0.1198    0.4164    0.4870
+
+      Read the ladder, not any one row. If the
+      proportionality p rises above 0.05 as the floor
+      rises while the slope and intercept hold still,
+      the rejection at floor 0.00 was the near-zero
+      quarters and the claim to report is
+      proportionality over the measurable range, with
+      the floor stated. If it rejects at every floor,
+      the dose-response is not linear and the slope
+      must not be reported as an effect at full
+      exposure. If the SLOPE itself moves across
+      floors, no single slope summarises this margin.
+      The INTERCEPT is the falsification target and
+      should not depend on the floor at all; if it
+      wanders, that matters more than any p here.
+
+      READ 'curv p' ALONGSIDE 'prop p'. Flooring
+      shortens the retained exposure range, and a
+      smooth curve over a short range is nearly a
+      straight line, so a bare non-rejection of
+      proportionality at a high floor is weak on its
+      own. 'curv p' fits a quadratic in exposure and
+      tests its coefficient, which asks the curvature
+      question directly and loses power rather than
+      meaning as the floor rises. Proportionality
+      recovering while curvature stays rejected means
+      the dose-response is curved and the floor was
+      hiding it, not the other way round.
+
+    TWO-EVENT EXPOSURE PLANE
+      b = a + s07*x07 + s10*x10, fitted by GLS.
+      s07 is this event's effect at full exposure
+      HOLDING the other event fixed, s10 the other
+      event's incremental response, and the intercept
+      is still the April decision at zero exposure to
+      both. Appendix B.5 says the second event is not
+      estimable on this clock; that is true of a
+      separate event study, which needs a clean
+      unexposed reference cohort, and not of this
+      estimator, which needs only that the two
+      schedules not be collinear.
+
+      identification, measured not assumed:
+        x07 spans 0.998   x10 spans 0.995
+        VIF 2.04 and 2.04   condition number 5.9
+        quarters with x07 saturated: 11, across which x10 still spans 0.676
+        That saturation spread IS the identifying
+        variation. If it were zero the fit would
+        not be reported.
+
+        intercept (decision)     +0.0058  (se 0.0202)  p 0.7750
+                               95% CI [-0.0339, +0.0455]
+        s07 at full exposure     +0.2790  (se 0.0871)  p 0.0015
+                               95% CI [+0.1075, +0.4505]
+        s10 incremental          +0.0729  (se 0.0599)  p 0.2246
+                               95% CI [-0.0450, +0.1909]
+
+        one-regressor slope was +0.3201; s07 is +0.2790
+        DID THE OMISSION MATTER? test s10 = 0:
+          t = +1.217   p = 0.2246
+          NO. The second schedule adds nothing,
+          so the published slope stands as a
+          slope and the non-proportionality has
+          a different cause.
+
+        fit of the plane: F(29, 304) = 1.314   p = 0.1346
+        curvature in x07 with x10 present: p = 0.8639
+        Compare with the ladder's curv p. A
+        smooth omitted schedule does not create
+        curvature, so this is not expected to
+        move much; if it does, the two
+        schedules were interacting.
+        The plane is not rejected, so the
+        two-event line is an adequate
+        summary where the single line was
+        not.
+
+          floor     n        s07        se        s10        se     fit p
+           0.00    32    +0.2790    0.0871    +0.0729    0.0599    0.1346
+           0.05    25    +0.3403    0.1055    +0.0467    0.0640    0.4159
+           0.10    23    +0.3587    0.1084    +0.0163    0.0698    0.4176
+           0.25    21    +0.3870    0.1100    +0.0081    0.0774    0.4309
+           0.50    19    +0.4396    0.1281    +0.0348    0.0844    0.3615
+
+        Read s07 down this ladder. If it holds
+        still where the one-regressor slope
+        drifted, the drift was the omitted
+        schedule and s07 is the number B.4
+        should carry.
+
+
+    PROVENANCE: the published bands, rebuilt as
+    linear combinations L b with Var = L V L'.
+    These numbers are in Appendix B.4 but in no
+    script, so this is the first time they can
+    be regenerated rather than retyped.
+      band                n       coef         se
+      2002-2003           6    +0.0378     0.0402
+      2004                4    +0.0370     0.0516
+      2005                4    +0.1420     0.1432
+      2006                4    +0.2471     0.1837
+      2007Q1-Q3           4    +0.3230     0.1732
+      2008 onward        10    +0.3442     0.1419
+      published, in the same order:
+        +0.0014  -0.0056  -0.0233  -0.0541  -0.0631  -0.0631
+      (B.4 labels the first band 2002Q2-2003Q3;
+      this forms whole filing years 2002-2003,
+      so a small gap there is the quarter
+      boundary and not a failure to reproduce.)
+      A band that misses means the published
+      figure cannot be regenerated. Replace it
+      with the per-quarter GLS fit above rather
+      than reconciling an unrecorded hand fit.
+
+
+------------------------------------------------------------------------------
+  2010 update (75 FR 53643)
+------------------------------------------------------------------------------
+  reference cohort k = -16 (the queue lag)
+  window k in [-11, 20]
+  the lead window starts at the earlier event's quarter
+  reference cohort already first-actioned after the event:
+    treated nan%   control nan%
+  NOT ESTIMABLE: 0 lead and 21 post quarter(s), and the reference is absent.
+
+==============================================================================
+OUTCOME  rce_rate   (share with at least one RCE)   grouping art_unit
+==============================================================================
+------------------------------------------------------------------------------
+  2007 bundle (decision + 72 FR 57526)
+------------------------------------------------------------------------------
+  reference cohort k = -16 (the queue lag)
+  window k in [-22, 10]
+  the post window closes the quarter before the next event
+  reference cohort already first-actioned after the event:
+    treated 1.6%   control 2.3%
+C:\Users\mobri\AppData\Local\Programs\Python\Python313\Lib\site-packages\pyfixest\estimation\formula\model_matrix.py:149: UserWarning: 3 singleton fixed effect(s) dropped from the model.
+  warnings.warn(
+  two-period ITT (cohorts k<=-16 against k>=0):
+    +0.0297  (se 0.0259, p 0.252)  on 4948 cells, 659005 applications
+    Dilution attenuates this toward zero, so a non-zero
+    estimate is a LOWER BOUND in magnitude and a zero is
+    uninformative.
+
+       k        coef        se    phase
+     -22     +0.0256    0.0156     lead
+     -21     +0.0313    0.0139     lead
+     -20     +0.0197    0.0118     lead
+     -19     +0.0071    0.0101     lead
+     -18     +0.0102    0.0090     lead
+     -17     +0.0098    0.0077     lead
+     -15     +0.0082    0.0075    trans
+     -14     +0.0065    0.0086    trans
+     -13     +0.0065    0.0113    trans
+     -12     +0.0050    0.0153    trans
+     -11     +0.0221    0.0214    trans
+     -10     +0.0138    0.0270    trans
+      -9     +0.0220    0.0309    trans
+      -8     +0.0267    0.0352    trans
+      -7     +0.0289    0.0382    trans
+      -6     +0.0365    0.0394    trans
+      -5     +0.0384    0.0418    trans
+      -4     +0.0435    0.0416    trans
+      -3     +0.0502    0.0407    trans
+      -2     +0.0486    0.0393    trans
+      -1     +0.0542    0.0390    trans
+       0     +0.0541    0.0376     post
+       1     +0.0507    0.0351     post
+       2     +0.0527    0.0338     post
+       3     +0.0493    0.0332     post
+       4     +0.0511    0.0319     post
+       5     +0.0634    0.0308     post
+       6     +0.0702    0.0291     post
+       7     +0.0632    0.0290     post
+       8     +0.0628    0.0280     post
+       9     +0.0699    0.0285     post
+      10     +0.0669    0.0281     post
+
+  PRE-TREND TEST on 6 leads (k < -16):
+    chi-square = 9.98 on 6 df   p = 0.1254
+    F = 1.66 on (6, 304) df, 305 clusters   p = 0.1295
+    On a decision outcome the capacity confound has no
+    mechanical route here, so this is an informative test.
+
+  POST-PATH FLATNESS on 11 quarters:
+    chi-square = 9.18 on 10 df   p = 0.5149
+    F = 0.92 on (10, 304) df, 305 clusters   p = 0.5165
+    Exposure still rises across the post window here as
+    older cohorts clear the queue, so unlike the
+    saturated design a rising path is expected and a
+    rejection is not by itself a defect.
+
+  ======================================================================
+  EXPOSURE LINE, FITTED BY GLS
+  ======================================================================
+    The design says the coefficient is proportional to
+    realized exposure and is zero at zero exposure, so
+    the intercept is the falsification target. This
+    regresses the COEFFICIENTS on exposure to recover a
+    slope and an intercept; exposure never enters the
+    outcome regression, so the error that defeated the
+    within-H design is not in play here.
+
+         k       coef         se   exposure      implied
+       -22    +0.0256     0.0156      0.002           --
+       -21    +0.0313     0.0139      0.002           --
+       -20    +0.0197     0.0118      0.002           --
+       -19    +0.0071     0.0101      0.004           --
+       -18    +0.0102     0.0090      0.007           --
+       -17    +0.0098     0.0077      0.010           --
+       -15    +0.0082     0.0075      0.029       +0.284
+       -14    +0.0065     0.0086      0.062       +0.106
+       -13    +0.0065     0.0113      0.098       +0.066
+       -12    +0.0050     0.0153      0.156       +0.032
+       -11    +0.0221     0.0214      0.233       +0.095
+       -10    +0.0138     0.0270      0.330       +0.042
+        -9    +0.0220     0.0309      0.442       +0.050
+        -8    +0.0267     0.0352      0.556       +0.048
+        -7    +0.0289     0.0382      0.648       +0.045
+        -6    +0.0365     0.0394      0.735       +0.050
+        -5    +0.0384     0.0418      0.810       +0.047
+        -4    +0.0435     0.0416      0.872       +0.050
+        -3    +0.0502     0.0407      0.927       +0.054
+        -2    +0.0486     0.0393      0.980       +0.050
+        -1    +0.0542     0.0390      0.999       +0.054
+         0    +0.0541     0.0376      1.000       +0.054
+         1    +0.0507     0.0351      1.000       +0.051
+         2    +0.0527     0.0338      1.000       +0.053
+         3    +0.0493     0.0332      1.000       +0.049
+         4    +0.0511     0.0319      1.000       +0.051
+         5    +0.0634     0.0308      1.000       +0.063
+         6    +0.0702     0.0291      1.000       +0.070
+         7    +0.0632     0.0290      1.000       +0.063
+         8    +0.0628     0.0280      1.000       +0.063
+         9    +0.0699     0.0285      1.000       +0.070
+        10    +0.0669     0.0281      1.000       +0.067
+
+    on all 32 quarters in the window
+      OLS  slope   +0.0459   intercept   +0.0094   R2  0.831
+      GLS  slope   +0.0394  (se 0.0171)  p 0.0220
+           intercept   +0.0077  (se 0.0054)  p 0.1527
+           intercept 95% CI [-0.0029, +0.0183]
+
+      PROPORTIONALITY TEST, which the design
+      asserts and can fail:
+        F(30, 304) = 1.119   p = 0.3100
+        Not rejected. The exposure argument
+        survives a test it could have failed.
+
+    EXPOSURE-FLOOR LADDER: is the rejection real or
+    is it the near-zero quarters?
+        floor     n      slope        se  intercept        se    prop p    curv p
+         0.00    32    +0.0394    0.0171    +0.0077    0.0054    0.3100    0.3703
+         0.05    25    +0.0650    0.0215    +0.0039    0.0080    0.7728    0.9716
+         0.10    23    +0.0655    0.0215    +0.0025    0.0106    0.6800    0.9773
+         0.25    21    +0.0775    0.0225    +0.0040    0.0144    0.9003    0.7527
+         0.50    19    +0.0745    0.0288    +0.0078    0.0259    0.8287    0.8464
+
+      Read the ladder, not any one row. If the
+      proportionality p rises above 0.05 as the floor
+      rises while the slope and intercept hold still,
+      the rejection at floor 0.00 was the near-zero
+      quarters and the claim to report is
+      proportionality over the measurable range, with
+      the floor stated. If it rejects at every floor,
+      the dose-response is not linear and the slope
+      must not be reported as an effect at full
+      exposure. If the SLOPE itself moves across
+      floors, no single slope summarises this margin.
+      The INTERCEPT is the falsification target and
+      should not depend on the floor at all; if it
+      wanders, that matters more than any p here.
+
+      READ 'curv p' ALONGSIDE 'prop p'. Flooring
+      shortens the retained exposure range, and a
+      smooth curve over a short range is nearly a
+      straight line, so a bare non-rejection of
+      proportionality at a high floor is weak on its
+      own. 'curv p' fits a quadratic in exposure and
+      tests its coefficient, which asks the curvature
+      question directly and loses power rather than
+      meaning as the floor rises. Proportionality
+      recovering while curvature stays rejected means
+      the dose-response is curved and the floor was
+      hiding it, not the other way round.
+
+    TWO-EVENT EXPOSURE PLANE
+      b = a + s07*x07 + s10*x10, fitted by GLS.
+      s07 is this event's effect at full exposure
+      HOLDING the other event fixed, s10 the other
+      event's incremental response, and the intercept
+      is still the April decision at zero exposure to
+      both. Appendix B.5 says the second event is not
+      estimable on this clock; that is true of a
+      separate event study, which needs a clean
+      unexposed reference cohort, and not of this
+      estimator, which needs only that the two
+      schedules not be collinear.
+
+      identification, measured not assumed:
+        x07 spans 0.998   x10 spans 0.995
+        VIF 2.04 and 2.04   condition number 5.9
+        quarters with x07 saturated: 11, across which x10 still spans 0.676
+        That saturation spread IS the identifying
+        variation. If it were zero the fit would
+        not be reported.
+
+        intercept (decision)     +0.0069  (se 0.0054)  p 0.2039
+                               95% CI [-0.0037, +0.0175]
+        s07 at full exposure     +0.0179  (se 0.0207)  p 0.3880
+                               95% CI [-0.0229, +0.0587]
+        s10 incremental          +0.0296  (se 0.0160)  p 0.0655
+                               95% CI [-0.0019, +0.0610]
+
+        one-regressor slope was +0.0394; s07 is +0.0179
+        DID THE OMISSION MATTER? test s10 = 0:
+          t = +1.849   p = 0.0655
+          NO. The second schedule adds nothing,
+          so the published slope stands as a
+          slope and the non-proportionality has
+          a different cause.
+
+        fit of the plane: F(29, 304) = 1.040   p = 0.4133
+        curvature in x07 with x10 present: p = 0.3703
+        Compare with the ladder's curv p. A
+        smooth omitted schedule does not create
+        curvature, so this is not expected to
+        move much; if it does, the two
+        schedules were interacting.
+        The plane is not rejected, so the
+        two-event line is an adequate
+        summary where the single line was
+        not.
+
+          floor     n        s07        se        s10        se     fit p
+           0.00    32    +0.0179    0.0207    +0.0296    0.0160    0.4133
+           0.05    25    +0.0419    0.0278    +0.0233    0.0178    0.8150
+           0.10    23    +0.0404    0.0284    +0.0249    0.0184    0.7357
+           0.25    21    +0.0567    0.0297    +0.0219    0.0204    0.9149
+           0.50    19    +0.0574    0.0328    +0.0229    0.0211    0.8491
+
+        Read s07 down this ladder. If it holds
+        still where the one-regressor slope
+        drifted, the drift was the omitted
+        schedule and s07 is the number B.4
+        should carry.
+
+
+    PROVENANCE: the published bands, rebuilt as
+    linear combinations L b with Var = L V L'.
+    These numbers are in Appendix B.4 but in no
+    script, so this is the first time they can
+    be regenerated rather than retyped.
+      band                n       coef         se
+      2002-2003           6    +0.0173     0.0096
+      2004                4    +0.0065     0.0090
+      2005                4    +0.0212     0.0282
+      2006                4    +0.0368     0.0399
+      2007Q1-Q3           4    +0.0518     0.0388
+      2008 onward        10    +0.0600     0.0300
+      published, in the same order:
+        +0.0014  -0.0056  -0.0233  -0.0541  -0.0631  -0.0631
+      (B.4 labels the first band 2002Q2-2003Q3;
+      this forms whole filing years 2002-2003,
+      so a small gap there is the quarter
+      boundary and not a failure to reproduce.)
+      A band that misses means the published
+      figure cannot be regenerated. Replace it
+      with the per-quarter GLS fit above rather
+      than reconciling an unrecorded hand fit.
+
+
+------------------------------------------------------------------------------
+  2010 update (75 FR 53643)
+------------------------------------------------------------------------------
+  reference cohort k = -16 (the queue lag)
+  window k in [-11, 20]
+  the lead window starts at the earlier event's quarter
+  reference cohort already first-actioned after the event:
+    treated nan%   control nan%
+  NOT ESTIMABLE: 0 lead and 21 post quarter(s), and the reference is absent.
+
+==============================================================================
+HOW TO READ THIS
+==============================================================================
+  Entry is by filing quarter, which no examiner decision can move,
+  so A1's selection channel is closed by construction rather than
+  by assumption. What remains is dilution, and dilution attenuates:
+  a surviving estimate is a lower bound in magnitude, a null is
+  uninformative.
+
+  Take allowance_rate, rce_rate and mean_oa_rounds first. They are
+  decision outcomes and the examiner-capacity confound has no
+  mechanical route into them, so their pre-trend tests mean what
+  they say. Flat leads there would be the first clean parallel-trends
+  evidence in this paper on an exogenous entry rule.
+
+  Treat the two timing outcomes separately. If their leads trend
+  while the decision outcomes' leads do not, that localises the
+  confound to the timing margin and says so in print, which is worth
+  more than a pendency point estimate that cannot be defended.
+
+  Then rerun with --queue-lag 12 and --ref-shift -1. The first tests
+  whether the reference choice drives anything; the second confirms
+  the omitted quarter is a normalisation, since every coefficient
+  must move by the old reference quarter's own value.
+
+EXIT 0

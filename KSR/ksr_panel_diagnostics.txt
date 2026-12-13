@@ -1,0 +1,75 @@
+KSR PHASE 2 DIAGNOSTICS (rev B)
+============================================================
+rows: 4,149,375
+
+filing_year:
+   2001: 270,679
+   2002: 276,410
+   2003: 280,654
+   2004: 297,287
+   2005: 313,600
+   2006: 345,224
+   2007: 374,929
+   2008: 383,008
+   2009: 361,692
+   2010: 389,158
+   2011: 413,048
+   2012: 443,686
+
+uspc_class blank: 9.0%
+business-method (705/G06Q): 165,619 (3.99%)
+small_entity: 26.3%   national_stage: 14.0%
+disposition: granted 61.2%  abandoned 29.6%  neither 9.2%
+first_oa_date present: 78.3%   exam-anchor present (OA or allowance): 88.6%
+mean OA rounds: 1.79   mean RCEs: 0.36   median pendency: 1054 d
+
+area x exposure:
+   [LOW] Bio_OrganicChem: 374,073
+   [LOW] Chem_Materials: 503,190
+   [MED] Communications: 429,259
+   [MED] Computer_Arch_SW: 256,705
+   [MED] Mechanical_Medical: 590,173
+   [MED] Networks_Security: 197,477
+   [MED] Other_Unclassified: 390,034
+   [MED] Semiconductor_Elec: 850,690
+   [MED] Transport_Construct_Commerce: 392,155
+   [HIGH] BusinessMethods: 165,619
+
+============================================================
+DESCRIPTIVE TEASER
+============================================================
+
+Allowance rate by exposure x examiner-first-action year:
+exposure   LOW   MED  HIGH
+ay                        
+2004      65.7  78.1  49.2
+2005      58.3  75.9  50.7
+2006      55.3  73.2  51.1
+2007      53.1  69.2  47.0
+2008      51.3  66.0  44.2
+2009      53.3  67.2  47.7
+2010      58.1  72.5  52.5
+2011      58.8  71.9  53.3
+2012      61.6  73.9  54.3
+2013      61.8  74.4  52.6
+2014      62.4  73.3  46.5
+2015      58.3  70.5  42.9
+  HIGH-LOW: 2004:-16.5, 2005:-7.6, 2006:-4.2, 2007:-6.1, 2008:-7.1, 2009:-5.6, 2010:-5.6, 2011:-5.5, 2012:-7.3, 2013:-9.2, 2014:-15.9, 2015:-15.4
+  (KSR 2007; In re Bilski 2008Q4 -> 2007Q2..2008Q3 is the clean KSR-only band)
+
+Filings by exposure x filing year:
+exposure       LOW     MED   HIGH
+filing_year                      
+2001         70263  190918   9498
+2002         74533  192078   9799
+2003         71979  198768   9907
+2004         71103  215540  10644
+2005         70065  231415  12120
+2006         72338  258639  14247
+2007         74031  284236  16662
+2008         73654  293660  15694
+2009         69833  278250  13609
+2010         75937  298455  14766
+2011         76489  319044  17515
+2012         77038  345490  21158
+  (recession 2008Q3..2009Q2 hits the cyclical HIGH art; read KSR pre-crisis)

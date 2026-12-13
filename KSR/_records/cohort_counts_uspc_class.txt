@@ -1,0 +1,14 @@
+ksr_11_cohort_counts.py  grouping uspc_class  input E:\Storage\Google Drive\Dissertation\KSR\ksr_app_level.csv
+units in the tier map: 311 more exposed, 135 less exposed
+window k in [-22, 10] around 2007Q4, reference k = -16, threshold 0.95
+EVENT-STUDY WINDOW
+  filing quarters 2002Q2 to 2010Q2 (33 quarters)
+  more exposed  applications    658371   disposed    657958   units with a disposed application  299
+  less exposed  applications    554414   disposed    554145   units with a disposed application  131
+  both          applications   1212785   disposed   1212103   cells with a disposed application 11833
+TWO-PERIOD COMPARISON (k <= -16 against k >= 0)
+  filing quarters 2002Q2 to 2010Q2 (18 quarters)
+  more exposed  applications    353697   disposed    353405   units with a disposed application  295
+  less exposed  applications    305789   disposed    305600   units with a disposed application  127
+  both          applications    659486   disposed    659005   cells with a disposed application 6438
+GATE two-period disposed count 659005 against 659005: PASS

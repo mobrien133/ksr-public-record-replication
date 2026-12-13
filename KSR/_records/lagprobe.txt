@@ -1,0 +1,93 @@
+# record written by ksr_07_logged_reruns.py
+# command: C:\Users\mobri\AppData\Local\Programs\Python\Python313\python.exe E:\Github\Dissertation\dissertation\submission\Archive\ksr_pass6_lag_probe.py --in-csv "E:\Storage\Google Drive\Dissertation\KSR\ksr_app_level.csv"
+# started: 2026-11-28T21:26:26
+# python: 3.13.3   pyfixest: 0.50.1
+# script: E:\Github\Dissertation\dissertation\submission\Archive\ksr_pass6_lag_probe.py
+# script bytes: 15144   modified: 2026-11-20T12:56:20
+# ----------------------------------------------------------------------
+pass 1 of 2: building the class-to-tier map ...
+  ... 1 chunk(s)  ... 2 chunk(s)  ... 3 chunk(s)  ... 4 chunk(s)  ... 5 chunk(s)  ... 6 chunk(s)  ... 7 chunk(s)  ... 8 chunk(s)  ... 9 chunk(s)  ... 10 chunk(s)  ... 11 chunk(s)                                        pass 2 of 2: accumulating lags ...
+  ... 1 chunk(s)  ... 2 chunk(s)  ... 3 chunk(s)  ... 4 chunk(s)  ... 5 chunk(s)  ... 6 chunk(s)  ... 7 chunk(s)  ... 8 chunk(s)  ... 9 chunk(s)  ... 10 chunk(s)  ... 11 chunk(s)                                        
+==============================================================================
+CROSS-CHECKS (this script is unreliable if either fails)
+==============================================================================
+  treated applications  : 2,057,113
+  control applications  : 1,610,638
+  COMBINED, first action 2003-2025 : 3,667,751
+  manuscript apps=            : 3,667,653
+
+  NOTE. The manuscript's apps= figure is len(sub) in run_exam, which is
+  the combined treated-and-control sample. Comparing treated alone
+  against it was the defect in the previous two versions of this check.
+
+  treated USPC classes : 310   manuscript: 311
+  control USPC classes : 134   manuscript: 133
+  class total          : 444   manuscript: 444
+  relative difference on applications : 0.00%
+
+  VERDICT: replication matches; the tables below are usable.
+  A one-class difference with the class total intact is a tie-break
+  in the modal rule, not a logic error; it moves ~0.2%% of classes.
+
+==============================================================================
+FILING TO FIRST ACTION LAG, IN YEARS, BY FIRST-ACTION YEAR
+==============================================================================
+  year   tier               n      p25   median      p75
+  2003   treated       66,594     1.59     2.02     2.61
+  2003   control       51,924     1.89     2.45     3.21
+  2004   treated       64,950     1.74     2.25     2.99
+  2004   control       51,313     2.15     2.85     3.79
+  2005   treated       58,891     1.87     2.47     3.30
+  2005   control       55,118     2.44     3.24     4.24
+  2006   treated       62,590     2.05     2.77     3.73
+  2006   control       52,092     2.64     3.50     4.59
+  2007   treated       67,670     2.25     3.07     4.10
+  2007   control       59,198     2.77     3.62     4.69
+  2008   treated       76,288     2.48     3.31     4.31
+  2008   control       69,003     2.83     3.71     4.75
+  2009   treated       76,659     2.51     3.32     4.35
+  2009   control       72,368     2.68     3.59     4.71
+  2010   treated       74,224     2.47     3.31     4.27
+  2010   control       72,893     2.58     3.47     4.59
+  2011   treated       95,194     2.57     3.35     4.30
+  2011   control       83,667     2.48     3.35     4.49
+  2012   treated      104,606     2.32     3.02     3.92
+  2012   control       89,851     2.19     2.98     4.01
+  2013   treated      102,966     1.97     2.72     3.57
+  2013   control       83,836     1.93     2.71     3.65
+  2014   treated       94,052     1.93     2.66     3.50
+  2014   control       68,205     1.89     2.64     3.58
+
+==============================================================================
+SHARE OF THE PENDENCY INTERVAL FALLING AFTER 2007-10-10
+==============================================================================
+  year   tier               n mean share
+  2003   treated       66,594      0.000
+  2003   control       51,924      0.000
+  2004   treated       64,950      0.000
+  2004   control       51,313      0.000
+  2005   treated       58,891      0.000
+  2005   control       55,118      0.000
+  2006   treated       62,590      0.000
+  2006   control       52,092      0.000
+  2007   treated       67,670      0.008
+  2007   control       59,198      0.007
+  2008   treated       76,288      0.250
+  2008   control       69,003      0.227
+  2009   treated       76,659      0.551
+  2009   control       72,368      0.522
+  2010   treated       74,224      0.788
+  2010   control       72,893      0.759
+  2011   treated       95,194      0.909
+  2011   control       83,667      0.897
+  2012   treated      104,606      0.972
+  2012   control       89,851      0.967
+  2013   treated      102,966      0.992
+  2013   control       83,836      0.991
+  2014   treated       94,052      0.998
+  2014   control       68,205      0.997
+
+  Compare against the estimated 2007 rung path:
+    2007 +0.053   2008 +0.085   2009 +0.125   2010 +0.147
+
+EXIT 0

@@ -1,0 +1,31 @@
+ksr_19_dating_audit.py  input E:\Storage\Google Drive\Dissertation\KSR\ksr_app_level.csv
+GATE finally disposed applications 2002Q2 to 2010Q2: 1212103 against 1212103: PASS
+
+A. COUNTS, filing cohorts 2001H1 to 2010H1
+                                             more exposed   less exposed
+  disposed                                         739838         644475
+  granted                                          498331         381302
+  granted_with_noa                                 498193         381298
+  granted_after_abandonment_event                   14155           9259
+  abandoned                                        241507         263173
+  abandoned_no_dated_event                             81             40
+  abandoned_later_rejection_or_noa                   2420           2564
+  abandoned_flagged                                  2501           2604
+  allowed_not_granted                                7753           8161
+  share granted_with_noa / grant                  0.9997         1.0000
+  share granted_after_abandonment_event / grant        0.0284         0.0243
+  share abandoned_no_dated_event / aband          0.0003         0.0002
+  share abandoned_later_rejection_or_noa / aband        0.0100         0.0097
+  share abandoned_flagged / aband                 0.0104         0.0099
+  share allowed_not_granted / dispo               0.0105         0.0127
+  median days, notice of allowance to grant         127            133
+
+B. SECTION 5.6 COMPARISON, DECISION DATE, UNDER THREE DATING RULES
+   (cohorts 2001H1 to 2006H2; 95 percent intervals, 2000 draws resampling art units within group, seed 20261213)
+  CHECK base rule against matched_exposure.csv: largest difference 8.33e-17: PASS
+  base   slope more -0.185 [-0.209, -0.161]   slope less -0.175 [-0.208, -0.143]   difference -0.010 [-0.051, +0.031]
+         gap at matched exposure: mean +8.61 [+4.95, +12.49]   change 0.2 to 0.8 +0.16 [-2.75, +3.15]
+  noa    slope more -0.189 [-0.213, -0.164]   slope less -0.175 [-0.209, -0.142]   difference -0.014 [-0.055, +0.027]
+         gap at matched exposure: mean +8.42 [+4.82, +12.25]   change 0.2 to 0.8 +0.19 [-2.75, +3.12]
+  clean  slope more -0.185 [-0.209, -0.160]   slope less -0.176 [-0.208, -0.144]   difference -0.009 [-0.050, +0.032]
+         gap at matched exposure: mean +8.56 [+4.91, +12.43]   change 0.2 to 0.8 +0.24 [-2.71, +3.22]

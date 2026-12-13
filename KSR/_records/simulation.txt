@@ -1,0 +1,9 @@
+ksr_18_simulation.py: a common decline and unequal lags, differential effect zero
+parameters: decline 0.19, logistic centre 2007.0, scale 0.5 years; lag medians 2.8 (more exposed) and 3.5 (less exposed) years, log sd 0.40; levels 0.79 and 0.71
+true gap in levels: 8.00 points; true differential effect: 0
+grant rate, more exposed: first cohort 78.1, last cohort 60.0
+grant rate, less exposed: first cohort 68.7, last cohort 52.0
+gap: first cohort 9.40, largest 11.44 (2003Q3), last cohort 8.00
+pre-period on the trimmed window (2002Q2 to 2003Q4): gap ranges 10.61 to 11.44
+two-period contrast, trimmed window (2007Q4 on, against 2002Q2 to 2003Q4): -3.14 points
+two-period contrast, full window (2007Q4 on, against 2001Q1 to 2003Q4): -2.61 points
