@@ -9,7 +9,7 @@ Versions: v1.0.0 and v1.1.0 hold identical files and accompany the earlier versi
 v1.2.0 adds the cell files and the two checks of the current version (group-specific
 linear trends and inference across the four Technology Centers; Section 4 below), the
 `--dump-cells` option of `KSR/ksr_cohort_outcomes.py`, which changes no estimate, and the
-current checker. Cite all versions by the concept DOI of the Zenodo record.
+current checker. Cite all versions by the concept DOI, https://doi.org/10.5281/zenodo.25141459.
 
 This deposit holds every script that produced a number in the article and its supplement,
 and every output file those numbers are read from. It does not hold the application panel
