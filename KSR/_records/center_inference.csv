@@ -1,0 +1,13 @@
+window,quantity,value
+trimmed,estimate,-0.06498625908453963
+trimmed,se_artunit,0.019894847950429794
+trimmed,se_center,0.03320420771870869
+trimmed,p_center_t3,0.14525294674386452
+trimmed,p_wcr_webb,0.13425925925925927
+trimmed,p_randomization,0.3333333333333333
+full,estimate,-0.05649037886423336
+full,se_artunit,0.019269692477188637
+full,se_center,0.03347859281777369
+full,p_center_t3,0.1901191660994176
+full,p_wcr_webb,0.32407407407407407
+full,p_randomization,0.6666666666666666

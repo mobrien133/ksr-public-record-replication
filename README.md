@@ -1,7 +1,15 @@
-# Replication files: Administrative Timing and the Identification of Doctrinal Change
+# Replication files: Processing Lags and Difference-in-Differences in Administrative Data
 
-Michael O'Brien. Code and output files for the article "Administrative Timing and the
+Michael O'Brien. Code and output files for the article "Processing Lags and
+Difference-in-Differences in Administrative Data: Evidence from Patent Examination after
+*KSR v. Teleflex*", an earlier version of which was titled "Administrative Timing and the
 Identification of Doctrinal Change: Evidence from *KSR v. Teleflex*".
+
+Versions: v1.0.0 and v1.1.0 hold identical files and accompany the earlier version.
+v1.2.0 adds the cell files and the two checks of the current version (group-specific
+linear trends and inference across the four Technology Centers; Section 4 below), the
+`--dump-cells` option of `KSR/ksr_cohort_outcomes.py`, which changes no estimate, and the
+current checker. Cite all versions by the concept DOI of the Zenodo record.
 
 This deposit holds every script that produced a number in the article and its supplement,
 and every output file those numbers are read from. It does not hold the application panel
@@ -19,13 +27,16 @@ python KSR/ksr_18_simulation.py
 ```
 
 The first rebuilds the supplement from the output files, the second rebuilds Figures 1 to
-6, and the third reruns the simulation of Section 6 of the article (fixed seed). After
+6, and the third reruns the simulation of Section 4 of the article (fixed seed). The figure
+files carry the numbering of the earlier version, in which the simulation is Figure 6; in
+the current version it is Figure 1 and the others move up by one. After
 running them, `git status` should report no changed file other than the PDF copies of the
 figures, which carry a creation date.
 
-`submission/checks/ksr_jlea_number_check.py` derives each number in the article from the
-output files and fails if the text and the files disagree. It reads the article's Markdown
-source, `submission/KSR_manuscript_JLEA.md`. The article is under review and its text is not in this deposit; the checker is included so that its ledger can be read, and it will run once the published text is added.
+`submission/checks/ksr_empec_number_check.py` derives each number in the current version
+from the output files and fails if the text and the files disagree. It reads the article's
+Markdown source, `submission/KSR_manuscript_EmpEc.md`; `ksr_jlea_number_check.py` does the
+same for the earlier version. The article is under review and its text is not in this deposit; the checker is included so that its ledger can be read, and it will run once the published text is added.
 
 ## 2. Software
 
@@ -83,11 +94,16 @@ known count before it estimates, and writes only inside the `KSR` folder.
 | Simulation | `python KSR/ksr_18_simulation.py` | `KSR/_records/simulation.*` |
 | Audit of disposition dates | `python KSR/ksr_19_dating_audit.py --in-csv PANEL` | `KSR/_records/dating_audit.*` |
 | Breakdown values | in R, from the root: `source("KSR/ksr_06_honestdid_bisect.R")` | `KSR/ksr_breakdown_bisect*.csv` |
+| Cell files for the two checks below | `python KSR/ksr_cohort_outcomes.py --in-csv PANEL --grouping uspc_class --dump-cells KSR/_records/cells_uspc_class.csv.gz`, then again with `--grouping art_unit` and `cells_art_unit.csv.gz` | `KSR/_records/cells_*.csv.gz` |
+| Linear trend for the exposed group fitted on the leads | `python KSR/ksr_20_cohort_trends.py --cells-class KSR/_records/cells_uspc_class.csv.gz --cells-artunit KSR/_records/cells_art_unit.csv.gz` | `KSR/_records/cohort_trends.*` |
+| Inference across the four Technology Centers | `python KSR/ksr_21_center_inference.py --cells-artunit KSR/_records/cells_art_unit.csv.gz` | `KSR/_records/center_inference.*` |
 | Supplement, figures | the commands of Section 1 | `submission/` |
 
 Order matters in three places. `ksr_12_levels.py` runs before `ksr_13`, `ksr_15` and
 `ksr_16`, which read its output. `ksr_15_horizon.py` runs before `ksr_16` and `ksr_19`.
-The R script runs after every script that writes `ksr_es_*_betahat.csv` files, and it
+The two cell files are included, so `ksr_20` and `ksr_21` run without the panel; each
+first reproduces the published two-period estimates from the cells and reports nothing
+else if it cannot. The R script runs after every script that writes `ksr_es_*_betahat.csv` files, and it
 skips rows already present in `ksr_breakdown_bisect.csv`; delete that file to recompute
 every value.
 

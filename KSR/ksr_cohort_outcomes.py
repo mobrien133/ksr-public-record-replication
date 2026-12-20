@@ -97,6 +97,14 @@ USAGE (single line, no caret continuation):
   python ksr_cohort_outcomes.py --in-csv "..." --grouping art_unit
   python ksr_cohort_outcomes.py --in-csv "..." --queue-lag 12
   python ksr_cohort_outcomes.py --in-csv "..." --detrend linear
+  python ksr_cohort_outcomes.py --in-csv "..." --grouping art_unit --dump-cells "_records\cells_art_unit.csv.gz"
+
+--dump-cells (added 2026-12-19, branch ksr-empec-01)
+  Writes the key-by-filing-quarter-by-arm cell sums after the completeness
+  filter, the frame every estimate in this script starts from, and stops.
+  Nothing upstream of the write changes. ksr_20_cohort_trends.py and
+  ksr_21_center_inference.py read the file and must reproduce the published
+  two-period estimates from it before they report anything new.
   python ksr_cohort_outcomes.py --in-csv "..." --ref-shift -1
 """
 import argparse
@@ -594,6 +602,9 @@ def main():
                          "proportionality, and rebuild the published "
                          "Appendix B.4 bands as linear combinations")
     ap.add_argument("--chunk", type=int, default=1000000)
+    ap.add_argument("--dump-cells", default=None,
+                    help="write the cell sums after the completeness filter "
+                         "to this CSV (gzip if it ends .gz) and stop")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
 
@@ -767,6 +778,18 @@ def main():
     print("  kept %d of %d cohort quarters at a %.0f%% threshold"
           % (len(keep_q), len(byq), 100 * a.min_disposed))
     print()
+
+    if a.dump_cells:
+        out = cell.copy()
+        out.insert(0, "grouping", gcol)
+        os.makedirs(os.path.dirname(os.path.abspath(a.dump_cells)), exist_ok=True)
+        out.to_csv(a.dump_cells, index=False)
+        print("CELLS WRITTEN: %d rows, %d keys, %d quarters, %d disposed "
+              "applications -> %s"
+              % (len(out), out["key"].nunique(), out["qi"].nunique(),
+                 int(out["n_disp"].sum()), a.dump_cells))
+        print("EXIT 0")
+        return
 
     print("=" * 78)
     print("DILUTION DIAGNOSTIC: SHARE FIRST-ACTIONED AFTER THE EVENT")

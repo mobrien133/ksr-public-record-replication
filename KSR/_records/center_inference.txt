@@ -1,0 +1,44 @@
+# ksr_21_center_inference.py   run 2026-12-20T05:01:31   pyfixest 0.50.1
+
+==========================================================================
+art units, trimmed window
+==========================================================================
+Technology Centers in the sample: 16, 17, 36, 37
+GATE pyfixest -0.0650 (0.0199) on 4948 cells, 659005 applications; record -0.0650 (0.0199): PASS
+GATE Frisch-Waugh-Lovell -0.0649863 against pyfixest -0.0649863: PASS
+GATE exposure is constant within center and the exposed centers are 3600 and 3700: PASS
+
+(a) clustered on the 4 centers: se 0.0332, t -1.96, p 0.145 on 3 df
+(b) wild cluster restricted bootstrap, Webb weights, 1296 of 1296 vectors enumerated: p 0.134 (t -1.96)
+    distinct |t*| values: 632
+(c) randomization over the 6 assignments of two exposed centers:
+    exposed 16+17: +0.0650
+    exposed 16+36: +0.0554
+    exposed 16+37: +0.0108
+    exposed 17+36: -0.0108
+    exposed 17+37: -0.0554
+    exposed 36+37: -0.0650   (actual)
+    two-sided p 0.333; the smallest attainable is 0.333
+
+==========================================================================
+art units, full window
+==========================================================================
+Technology Centers in the sample: 16, 17, 36, 37
+GATE pyfixest -0.0565 (0.0193) on 6151 cells, 831215 applications; record -0.0565 (0.0193): PASS
+GATE Frisch-Waugh-Lovell -0.0564904 against pyfixest -0.0564904: PASS
+GATE exposure is constant within center and the exposed centers are 3600 and 3700: PASS
+
+(a) clustered on the 4 centers: se 0.0335, t -1.69, p 0.190 on 3 df
+(b) wild cluster restricted bootstrap, Webb weights, 1296 of 1296 vectors enumerated: p 0.324 (t -1.69)
+    distinct |t*| values: 632
+(c) randomization over the 6 assignments of two exposed centers:
+    exposed 16+17: +0.0565
+    exposed 16+36: +0.0582
+    exposed 16+37: +0.0048
+    exposed 17+36: -0.0048
+    exposed 17+37: -0.0582
+    exposed 36+37: -0.0565   (actual)
+    two-sided p 0.667; the smallest attainable is 0.333
+
+ALL GATES PASSED
+EXIT 0
