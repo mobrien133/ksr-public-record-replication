@@ -18,18 +18,21 @@ deposit. Section 3 gives the steps that rebuild the panel.
 
 ## 1. What can be checked without the data
 
-Three steps need only this deposit and take under a minute each.
+Four steps need only this deposit and take under a minute each.
 
 ```
 python submission/checks/build_ksr_empec_online_resource.py
 python submission/figures_ksr_empec/build_figures.py
 python KSR/ksr_18_simulation.py
+python KSR/ksr_22_timing_grid.py
 ```
 
 The first rebuilds Online Resource 1 from the output files, the second rebuilds Figs. 1 to
-6 in the numbering of the current version, and the third reruns the simulation of Section 4
-of the article (fixed seed). After running them, `git status` should report no changed file
-other than the PDF copies of the figures, which carry a creation date. The builders for the
+6 in the numbering of the current version, the third reruns the simulation of Section 4
+of the article, and the fourth recomputes the grid of Section 4.4 and Table S15; neither uses
+random numbers. Run with the versions in `requirements.txt`, the text and CSV outputs come back
+unchanged; the PNG and PDF figures can differ at the byte level under another version of
+matplotlib or its fonts, although their content does not. The builders for the
 earlier version, `submission/checks/build_ksr_jlea_supplement.py` and
 `submission/figures_ksr_jlea/build_figures.py`, remain; their figure files number the
 simulation Figure 6. `submission/checks/build_ksr_empec_word.py` assembles the Word files
@@ -94,6 +97,7 @@ known count before it estimates, and writes only inside the `KSR` folder.
 | Exposure at disposition and fixed horizons | `python KSR/ksr_15_horizon.py --in-csv PANEL`, then again with `--keep-preexam` | `KSR/_records/horizon*.{txt,csv}` |
 | Grant rate against exposure at disposition | `python KSR/ksr_16_matched_exposure.py --in-csv PANEL` | `KSR/_records/matched_exposure.*` |
 | Simulation | `python KSR/ksr_18_simulation.py` | `KSR/_records/simulation.*` |
+| Timing grid (Section 4.4, Table S15) | `python KSR/ksr_22_timing_grid.py` | `KSR/_records/timing_grid.*` |
 | Audit of disposition dates | `python KSR/ksr_19_dating_audit.py --in-csv PANEL` | `KSR/_records/dating_audit.*` |
 | Breakdown values | in R, from the root: `source("KSR/ksr_06_honestdid_bisect.R")` | `KSR/ksr_breakdown_bisect*.csv` |
 | Cell files for the two checks below | `python KSR/ksr_cohort_outcomes.py --in-csv PANEL --grouping uspc_class --dump-cells KSR/_records/cells_uspc_class.csv.gz`, then again with `--grouping art_unit` and `cells_art_unit.csv.gz` | `KSR/_records/cells_*.csv.gz` |
@@ -125,8 +129,8 @@ Performance and Accountability Report.
 
 ## 5. Which file supports which number
 
-Table 3 of the article lists each check, its script, and its output. The supplement
-(`submission/KSR_JLEA_Supplement.md`) names the source file under each of its tables. The
+Table 3 of the article lists each check, its script, and its output. Online Resource 1
+(`submission/KSR_EmpEc_OnlineResource1.md`) names the source file under each of its tables. The
 checker's ledger pairs each sentence of the article that carries a number with the file
 and the expression that produce it.
 

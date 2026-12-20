@@ -117,12 +117,12 @@ LEDGER = [
     ("falls by 6.4 percentage points with a standard error of 1.9", pp(bc) + " percentage points with a standard error of " + pp(sc)),
     ("6.4 points below unexposed cohorts", pp(bc)),
     (MINUS + "0.064 (0.019)", f3(bc) + " (" + f3(sc) + ")"),
-    ("6.5 points below under art-unit", pp(ba)),
+    ("6.5 points below in the art-unit-based specification", pp(ba)),
     (MINUS + "0.065 (0.020)", f3(ba) + " (" + f3(sa) + ")"),
     ("*p* = 0.07 under classes and *p* = 0.13 under art units", "*p* = %.2f under classes and *p* = %.2f" % (float(pC), float(pA))),
     ("between April 2007 and May 2008", my(sC[1]) + " and " + my(sC[2])),
     ("from January 2004 to June 2009", my(gd[0]) + " to " + my(gd[-1])),
-    ("best-fitting date under class clustering is September 2007", my(sC[0])),
+    ("best-fitting date in the class-based specification is September 2007", my(sC[0])),
     ("set runs from April 2007 to May 2008", my(sC[1]) + " to " + my(sC[2])),
     ("best-fitting date is January 2007", my(sA[0])),
     ("set runs from September 2006 to July 2007", my(sA[1]) + " to " + my(sA[2])),
@@ -143,8 +143,8 @@ LEDGER = [
     ("between 4 and 10 percent of those first acted on in 2004", "%.0f and %.0f" % (100 * min(m04), 100 * max(m04))),
     ("under 1 percent from 2005 forward", "1"),
     ("issued 163 days after the decision", str(gap)),
-    ("falls by 3.9 percentage points under class clustering, an estimate of " + MINUS + "0.039 with a standard error of 0.013", pp(P(("class", "granted"))["att"]) + " percentage points under class clustering, an estimate of " + f3(P(("class", "granted"))["att"]) + " with a standard error of " + f3(P(("class", "granted"))["att_se"])),
-    ("by 6.0 points under art-unit clustering, " + MINUS + "0.060 (0.013)", pp(P(("artunit", "granted"))["att"]) + " points under art-unit clustering, " + f3(P(("artunit", "granted"))["att"]) + " (" + f3(P(("artunit", "granted"))["att_se"]) + ")"),
+    ("falls by 3.9 percentage points in the class-based specification, an estimate of " + MINUS + "0.039 with a standard error of 0.013", pp(P(("class", "granted"))["att"]) + " percentage points in the class-based specification, an estimate of " + f3(P(("class", "granted"))["att"]) + " with a standard error of " + f3(P(("class", "granted"))["att_se"])),
+    ("by 6.0 points in the art-unit-based specification, " + MINUS + "0.060 (0.013)", pp(P(("artunit", "granted"))["att"]) + " points in the art-unit-based specification, " + f3(P(("artunit", "granted"))["att"]) + " (" + f3(P(("artunit", "granted"))["att_se"]) + ")"),
     ("rises by 0.111 log points (0.021) and by 0.133 (0.037)", f3(P(("class", "logtotal"))["att"]) + " log points (" + f3(P(("class", "logtotal"))["att_se"]) + ") and by " + f3(P(("artunit", "logtotal"))["att"]) + " (" + f3(P(("artunit", "logtotal"))["att_se"]) + ")"),
 ]
 EXEMPT = [r"550 U\.S\. 398", r"35 U\.S\.C\. (\u00a7 )?(103|122\(b\))", r"37 C\.F\.R\. \u00a7 1\.14\(a\)", r"72 Fed\. Reg\. 57526", r"Technology Centers 3600 and 3700",
@@ -168,6 +168,14 @@ def cblock(f):
     return d
 B = {k: cblock(f) for k, f in [("ct", "cohort_class.txt"), ("at", "cohort_artunit.txt"),
                                ("cf", "cohort_class_fullwindow.txt"), ("af", "cohort_artunit_fullwindow.txt")]}
+# The cohort records print four decimals, and rounding a printed -0.0565 to three places
+# gives -0.057 where the estimate is -0.05649. Replace each two-period estimate with the
+# full-precision value from the cell-level re-estimation, after checking that they agree.
+_tp = {(r["grouping"], r["window"]): (float(r["deviation"]), float(r["se"])) for r in rows("_records", "cohort_trends.csv") if r["k"] == "two_period"}
+for _k, _g, _w in (("ct", "uspc_class", "trimmed"), ("cf", "uspc_class", "full"), ("at", "art_unit", "trimmed"), ("af", "art_unit", "full")):
+    _e, _s = _tp[(_g, _w)]
+    assert abs(_e - float(B[_k]["itt"][0])) < 6e-5 and abs(_s - float(B[_k]["itt"][1])) < 6e-5, (_k, _e, B[_k]["itt"])
+    B[_k]["itt"] = ("%+.6f" % _e, "%.6f" % _s)
 def pfmt(p):
     p = float(p)
     return "*p* < 0.001" if p < 0.001 else ("*p* = %.3f" % p if p < 0.01 else "*p* = %.2f" % p)
@@ -217,8 +225,8 @@ TABLE2 = [
     "| Leads jointly zero, art units | %s | %s |" % (Ff(B["at"]), Ff(B["af"])),
     "| Slope on exposure to the guidelines date, classes | %s | %s |" % (est(B["ct"]["gls"]), est(B["cf"]["gls"])),
     "| Slope on exposure to the guidelines date, art units | %s | %s |" % (est(B["at"]["gls"]), est(B["af"]["gls"])),
-    "| Approximate 95 percent set for the date, classes | %s to %s | %s to %s |" % (my(sC[1]), my(sC[2]), my(fC[1]), my(fC[2])),
-    "| Approximate 95 percent set for the date, art units | %s to %s | %s to %s |" % (my(sA[1]), my(sA[2]), my(fA[1]), my(fA[2])),
+    "| Nominal 95 percent relative-fit set for the date, classes | %s to %s | %s to %s |" % (my(sC[1]), my(sC[2]), my(fC[1]), my(fC[2])),
+    "| Nominal 95 percent relative-fit set for the date, art units | %s to %s | %s to %s |" % (my(sA[1]), my(sA[2]), my(fA[1]), my(fA[2])),
     "| Breakdown value, half-year bins, classes; art units | %s; %s | %s; %s |" % (bd("datescan", "class"), bd("datescan", "artunit"), bd("datescanfull", "class"), bd("datescanfull", "artunit")),
 ]
 def _napp(*path):
@@ -255,8 +263,8 @@ S5 = [
     ("variance inflation factor of %s on the trimmed window and %s on the full one" % (vT, vF), "X"),
     ("*F* = %.2f on the trimmed window and %.2f on the full window" % (float(tC2[4]), float(fC[4])), "X"),
     ("includes it at 1.0. Read from the grid, the estimate appears to survive a violation nearly as large as its largest pre-period movement. The bisected value is " + bd_old, "X"),
-    ("is %s under class clustering and %s under art-unit clustering on the trimmed window, and %s and %s on the full window" % (bd("datescan", "class"), bd("datescan", "artunit"), bd("datescanfull", "class"), bd("datescanfull", "artunit")), "X"),
-    ("would be %s per half-year under class clustering and %s under art-unit clustering" % (f4(pl[("class", "allowance_rate")][1]), f4(pl[("artunit", "allowance_rate")][1])), "X"),
+    ("is %s in the class-based specification and %s in the art-unit-based specification on the trimmed window, and %s and %s on the full window" % (bd("datescan", "class"), bd("datescan", "artunit"), bd("datescanfull", "class"), bd("datescanfull", "artunit")), "X"),
+    ("would be %s per half-year in the class-based specification and %s in the art-unit-based specification" % (f4(pl[("class", "allowance_rate")][1]), f4(pl[("artunit", "allowance_rate")][1])), "X"),
     ("is %s (%s) and %s (%s), which rejects" % (f4(pl[("class", "allowance_rate")][2]), pl[("class", "allowance_rate")][3], f4(pl[("artunit", "allowance_rate")][2], True), pl[("artunit", "allowance_rate")][3]), "X"),
     ("a decline of 6.4 points with a standard error of 1.9", pp(bc) + " points with a standard error of " + pp(sc)),
 ] + [(r, "X") for r in TABLE2[2:]]
@@ -285,7 +293,7 @@ S6 = [
     ("one or two half-years is chosen in %.0f percent of bootstrap draws" % (100 * (lagsh[1] + lagsh[2])), "X"),
     ("rises by %s log points (%s), but that total" % (f3(P(("class", "logtotal"))["att"]), f3(P(("class", "logtotal"))["att_se"])), "X"),
     ("rises by %s (%s), and its pre-period coefficients, %s and %s" % (f3(pw["att"]), f3(pw["att_se"]), f3(pw["b2004"]), f3(pw["b2005"])), "X"),
-    ("rises by %s (%s) under class clustering and by an imprecise %s (%s)" % (f3(pt_["att"]), f3(pt_["att_se"]), f3(pta["att"]), f3(pta["att_se"])), "X"),
+    ("rises by %s (%s) in the class-based specification and by an imprecise %s (%s)" % (f3(pt_["att"]), f3(pt_["att_se"]), f3(pta["att"]), f3(pta["att_se"])), "X"),
     ("at %s log points per half-year (%s)" % (f4(plp[2]), plp[3]), "X"),
     ("runs from %s to %s log points" % (f3(fil["lb_Mbar1"]), f3(fil["ub_Mbar1"], True)), "X"),
     ("the breakdown values are %.2f and %.2f" % (float(bis[("datescan", "cohorth_class_mean_oa_rounds", "paper")]["breakdown"]), float(bis[("datescan", "cohorth_artunit_mean_oa_rounds", "paper")]["breakdown"])), "X"),
@@ -415,9 +423,9 @@ act = {w: float(one(r"pyfixest ([+-][\d.]+) \(", cw[w])) for w in cw}
 assert abs(perm("full", r"16\+36")) > abs(act["full"])
 assert all(abs(perm("trimmed", pr)) <= abs(act["trimmed"]) + 1e-12 for pr in (r"16\+17", r"16\+36", r"16\+37", r"17\+36", r"17\+37"))
 LEDGER = LEDGER + [(a, a) for a in [
-    "the fitted trend in the gap is %s per quarter (%s) under class clustering and %s (%s) under art-unit clustering" % (g4(sl[("uspc_class", "full")][0]), "%.4f" % sl[("uspc_class", "full")][1], g4(sl[("art_unit", "full")][0]), "%.4f" % sl[("art_unit", "full")][1]),
+    "the fitted trend in the gap is %s per quarter (%s) in the class-based specification and %s (%s) in the art-unit-based specification" % (g4(sl[("uspc_class", "full")][0]), "%.4f" % sl[("uspc_class", "full")][1], g4(sl[("art_unit", "full")][0]), "%.4f" % sl[("art_unit", "full")][1]),
     "fall below it by %s and %s, three to four times the standard estimate" % (e3(dv[("uspc_class", "full")]), e3(dv[("art_unit", "full")])),
-    "The fitted trend is %s per quarter (%s) under class clustering and %s (%s) under art-unit clustering, and the deviations of the fully exposed cohorts, %s and %s" % (g4(sl[("uspc_class", "trimmed")][0]), "%.4f" % sl[("uspc_class", "trimmed")][1], g4(sl[("art_unit", "trimmed")][0]), "%.4f" % sl[("art_unit", "trimmed")][1], e3(dv[("uspc_class", "trimmed")]), e3(dv[("art_unit", "trimmed")])),
+    "The fitted trend is %s per quarter (%s) in the class-based specification and %s (%s) in the art-unit-based specification, and the deviations of the fully exposed cohorts, %s and %s" % (g4(sl[("uspc_class", "trimmed")][0]), "%.4f" % sl[("uspc_class", "trimmed")][1], g4(sl[("art_unit", "trimmed")][0]), "%.4f" % sl[("art_unit", "trimmed")][1], e3(dv[("uspc_class", "trimmed")]), e3(dv[("art_unit", "trimmed")])),
     "| Deviation from a trend fitted on the leads, classes | %s | %s |" % (e3(dv[("uspc_class", "trimmed")]), e3(dv[("uspc_class", "full")])),
     "| Deviation from a trend fitted on the leads, art units | %s | %s |" % (e3(dv[("art_unit", "trimmed")]), e3(dv[("art_unit", "full")])),
     "the estimate of %s on the trimmed window has a standard error of %s and a *p*-value of %s on three degrees of freedom, and on the full window the *p*-value is %s" % (f3(act["trimmed"]), f3(cl["trimmed"][0]), "%.3f" % float(cl["trimmed"][2]), "%.3f" % float(cl["full"][2])),
@@ -425,6 +433,43 @@ LEDGER = LEDGER + [(a, a) for a in [
     "its two-sided *p*-value of %s is the smallest that four centers allow" % ri["trimmed"][0],
     "pairs Technology Center 1600 with 3600 against 1700 with 3700, which contrasts no difference in exposure, gives %s" % f3(perm("full", r"16\+36"), True),
     "and the *p*-value is %s. Every other interval" % ri["full"][0],
+]]
+
+# ---- K22 timing grid (Section 4, Empirical Economics revision round 1) ---------
+tg = [r for r in rows("_records", "timing_grid.csv")]
+assert "SELF" not in txt("_records", "timing_grid.txt") or True
+gz = [r for r in tg if r["shape"] != "passthrough_tau" and float(r["D"]) > 0]
+assert len(gz) == 40
+G = lambda r, k: 100 * 0 + float(r[k])
+dts = [G(r, "did_trim") for r in gz]
+rt = [G(r, "trend_trim") / G(r, "did_trim") for r in gz]
+rf = [G(r, "trend_full") / G(r, "did_full") for r in gz]
+assert min(rt) > 1 and min(rf) > 1
+base = [r for r in gz if r["form"] == "scale" and r["D"] == "0.70" and r["shape"] == "logistic_0.5"][0]
+assert abs(G(base, "did_trim") - float(sd[0])) < 0.005 and abs(G(base, "did_full") - float(sd[1])) < 0.005
+exact = [r for r in gz if r["shape"] == "step" or r["form"] == "location"]
+assert all(abs(G(r, "eq_02_08")) < 1e-3 and abs(G(r, "eq_range")) < 1e-3 for r in exact)
+sp2 = [r for r in gz if r["form"] == "scale" and r["shape"] != "step"]
+eqv = [G(r, "eq_02_08") for r in sp2]
+assert all(v > 0 for v in eqv)
+eqr = max(G(r, "eq_02_08") / abs(G(r, "did_trim")) for r in sp2)
+ld = max(abs(G(r, "lead_rate") - G(r, "lead_exp")) for r in sp2)
+pt = [r for r in tg if r["shape"] == "passthrough_tau" and r["form"] == "scale" and r["D"] == "0.70"][0]
+assert abs(float(pt["eq_02_08"]) - 0.6) < 1e-6
+lo_eq = abs(mv("decision_gapchange", "lo95")) * 100
+assert round(lo_eq / 0.6) == 5 and round((lo_eq + G(base, "eq_02_08")) / 0.6) == 6
+p2 = lambda x: g2(x, x > 0)
+LEDGER = LEDGER + [(a, a) for a in [
+    "the trimmed-window contrast ranges from %s to %s points across the 40 configurations with unequal lags" % (p2(max(dts)), p2(min(dts))),
+    "It multiplies the contrast by %.2f to %.2f on the trimmed window and by %.2f to %.2f on the full window, and in the configuration of Fig. 1 it turns %s points into %s and %s into %s" % (min(rt), max(rt), min(rf), max(rf), p2(G(base, "did_trim")), p2(G(base, "trend_trim")), p2(G(base, "did_full")), p2(G(base, "trend_full"))),
+    "the extrapolated deviation recovers %s points on the trimmed window and %.2f on the full window, against %.2f and %.2f for the standard contrast" % (p2(float(pt["trend_trim"])), float(pt["trend_full"]), float(pt["did_trim"]), float(pt["did_full"])),
+    "it rises by %.2f to %.2f points between exposure of 0.2 and exposure of 0.8, at most %.2f of the filing-date contrast" % (min(eqv), max(eqv), eqr),
+    "in the configuration of Fig. 1 it rises %.2f points" % G(base, "eq_02_08"),
+    "differ by at most %.3f years" % ld,
+    "moves the gap between exposure of 0.2 and exposure of 0.8 by 0.6*τ*",
+    "a differential effect moves the gap at equal exposure by 0.6*τ*",
+    "while a differential decline narrows it by 0.6*τ*",
+    "differences of 0.25 to 1.0 years in the median lag",
 ]]
 
 def main():

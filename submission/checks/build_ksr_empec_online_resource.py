@@ -43,7 +43,7 @@ def main():
 
     w("## S1. Construction of the Application Panel\n")
     w("The source is the USPTO Patent File Wrapper bulk record, retrieved from the Open Data Portal on June 14, 2026. The panel keeps utility applications filed from 2001 forward and records, for each, the filing date, the art unit, the USPC class, the date of the first office action or notice of allowance, the number of office actions, whether a request for continued examination was filed, and the date and kind of disposition. `ksr_01_ingest.py` builds the panel from the bulk archives and writes `ksr_app_level.csv`; the archives themselves are not redistributed.\n")
-    w("An application is assigned to the more exposed group if the first two digits of its art unit are 36 or 37 and to the less exposed group if they are 16 or 17. Applications in USPC class 705, or with a classification in CPC subclass G06Q, are removed from the more exposed group. Under class clustering, a class is assigned to the group that holds most of its applications. The filing-cohort sample keeps filing quarters in which at least 95 percent of applications have reached a disposition, and drops applications abandoned before any rejection. Outcomes are computed on disposed applications. The two clocks date the first action differently: the first-action clock uses the earlier of the first rejection and a notice of allowance, and the exposure schedule on the filing-cohort clock uses the first rejection only, so applications allowed without a rejection are in the outcomes and not in that schedule. A grant is identified by a patent number or a grant date.\n")
+    w("An application is assigned to the more exposed group if the first two digits of its art unit are 36 or 37 and to the less exposed group if they are 16 or 17. Applications in USPC class 705, or with a classification in CPC subclass G06Q, are removed from the more exposed group. In the class-based specification, a class is assigned to the group that holds most of its applications. The filing-cohort sample keeps filing quarters in which at least 95 percent of applications have reached a disposition, and drops applications abandoned before any rejection. Outcomes are computed on disposed applications. The two clocks date the first action differently: the first-action clock uses the earlier of the first rejection and a notice of allowance, and the exposure schedule on the filing-cohort clock uses the first rejection only, so applications allowed without a rejection are in the outcomes and not in that schedule. A grant is identified by a patent number or a grant date.\n")
 
     lv = rows("_records", "levels_by_tc.csv")
     w("## S2. Grant Rates by Filing Half-Year\n")
@@ -153,7 +153,7 @@ def main():
                 v = [n(x, 2, True) for x in m_.groups()]
                 body.append([samp, "%d months, %s" % (H, span), l, "%s [%s, %s]" % tuple(v[0:3]), "%s [%s, %s]" % tuple(v[3:6]), "%s [%s, %s]" % tuple(v[6:9])])
     k14 = re.search(r"(\d+), against (\d+) in the filing-cohort sample: (\d+) added \(([\d.]+)\)", txt("_records", "horizon_all.txt")).groups()
-    w("**Table S12.** Fixed-horizon outcomes for cohorts whose whole horizon ends before the grant of certiorari: change from the first to the last such cohort, percentage points, with 95 percent bootstrap intervals.\n")
+    w("**Table S10.** Fixed-horizon outcomes for cohorts whose whole horizon ends before the grant of certiorari: change from the first to the last such cohort, percentage points, with 95 percent bootstrap intervals.\n")
     w(table(["Sample", "Horizon and cohorts", "Measure", "More exposed", "Less exposed", "Difference"], body))
     w("\n*Source.* `_records/horizon_all.txt` and `_records/horizon.txt`, written by `ksr_15_horizon.py` with and without the option `--keep-preexam`. The first sample keeps the applications abandoned before any rejection, so that no rule uses information from after the horizon; it adds {:,} disposed applications ({:.1f} percent) to the {:,} of the filing-cohort sample on the trimmed window, and the article reports it. The second sample excludes those applications, as the estimates of the article's other sections do. The shares of the cohort fall when the queue lengthens, whether or not any decision changes.\n".format(int(k14[2]), 100 * float(k14[3]), int(k14[1])))
     w("The simulation of Section 4 of the article is written by `ksr_18_simulation.py`; its parameters and results are in `_records/simulation.txt` and the quarterly series behind Fig. 1 is in `_records/simulation.csv`.\n")
@@ -170,12 +170,12 @@ def main():
         body.append([l, "{:,}".format(int(m_.group(1))), "{:,}".format(int(m_.group(2)))])
     m_ = re.search(r"median days, notice of allowance to grant\s+(\d+)\s+(\d+)", da)
     body.append(["Median days from notice of allowance to grant", m_.group(1), m_.group(2)])
-    w("**Table S10.** Disposition dates in the filing-cohort sample, cohorts filed 2001H1 to 2010H1.\n")
+    w("**Table S11.** Disposition dates in the filing-cohort sample, cohorts filed 2001H1 to 2010H1.\n")
     w(table(["", "More exposed", "Less exposed"], body))
     w("\n*Source.* `_records/dating_audit.txt`, written by `ksr_19_dating_audit.py`.\n")
     dr = rows("_records", "dating_audit.csv")
     g_ = lambda r, q, m=1.0, d=3: next("%s [%s, %s]" % (n(m * float(x["estimate"]), d, True), n(m * float(x["lo95"]), d, True), n(m * float(x["hi95"]), d, True)) for x in dr if x["rule"] == r and x["quantity"] == q)
-    w("**Table S11.** The comparison of Table S9 (decision date) under three rules for dating a disposition, with 95 percent bootstrap intervals.\n")
+    w("**Table S12.** The comparison of Table S9 (decision date) under three rules for dating a disposition, with 95 percent bootstrap intervals.\n")
     w(table(["Rule", "Slope, more exposed", "Slope, less exposed", "Difference in slopes", "Change in gap, exposure 0.2 to 0.8, points"],
             [[l, g_(r, "decision_more"), g_(r, "decision_less"), g_(r, "decision_diff"), g_(r, "decision_gapchange", 100, 2)]
              for r, l in (("base", "Dates of record"), ("noa", "Grants dated by the notice of allowance"), ("clean", "Flagged abandonments dropped"))]))
@@ -204,7 +204,21 @@ def main():
     w("**Table S14.** The two-period estimate for each assignment of two of the four Technology Centers to the exposed group, art units.\n")
     w(table(["Window", "Centers called exposed", "Estimate"], body))
     w("\n*Source.* `_records/center_inference.txt`, written by `ksr_21_center_inference.py`. The same file reports the estimate clustered on the four centers and the wild cluster restricted bootstrap with Webb weights.\n")
-    w("## S11. Replication\n")
+    w("## S11. The Timing Grid\n")
+    w("Section 4.4 of the article summarizes a grid of configurations of the model in equation (2), computed by quadrature with no sampling. The fall in *μ* is 0.19 and the decision date is 30 April 2007. The more exposed group's lags are lognormal with a median of 2.8 years and a log standard deviation of 0.40; the less exposed group's lags have a median longer by *D* years, either with the same log standard deviation (spread) or as the more exposed group's lags plus *D* (shift). The differential effect is zero. Contrasts and deviations compare the cohorts filed from the fourth quarter of 2007 with those filed from the second quarter of 2002 (trimmed) or the first quarter of 2001 (full) to the fourth quarter of 2003. The equal-exposure column is the change in the gap between cohorts compared at shares 0.2 and 0.8 decided after the decision date. Leads are the filing-date lead of the less exposed group in reaching half of the fall in grant rate and a share of 0.5 decided after the decision date. With *D* = 0 every entry is zero. In the table, T and F mark the trimmed and full windows; the fall is a step at the decision date, a logistic curve centered on 2007.0 with the scale shown in years, or a linear decline from 2005 to 2009; Equal exp. is the change between shares 0.2 and 0.8; Lead rate and Lead exp. are the two leads.\n")
+    body = []
+    lab = {"step": "Step", "logistic_0.25": "Logistic 0.25", "logistic_0.5": "Logistic 0.5", "logistic_1.0": "Logistic 1.0", "linear": "Linear"}
+    tg = rows("_records", "timing_grid.csv")
+    for r in tg:
+        if r["shape"] == "passthrough_tau" or float(r["D"]) == 0:
+            continue
+        body.append(["Spread" if r["form"] == "scale" else "Shift", "%.2f" % float(r["D"]), lab[r["shape"]]] + [(n(r[k], 2, True) if abs(float(r[k])) >= 0.005 else "0.00") for k in ("did_trim", "did_full", "trend_trim", "trend_full", "eq_02_08")] + [n(r[k], 3) for k in ("lead_rate", "lead_exp")])
+    w("**Table S15.** The two-period contrast, the deviation from an extrapolated linear trend, and the change in the gap at equal exposure, in points, with no differential effect; leads in years.\n")
+    w(table(["Lags", "*D*", "Fall", "Contrast T", "Contrast F", "Trend T", "Trend F", "Equal exp.", "Lead rate", "Lead exp."], body))
+    pt = [r for r in tg if r["shape"] == "passthrough_tau"][0]
+    w("\n*Notes.* Every entry other than the leads is proportional to the size of the fall, and the leads do not depend on it. A differential effect on decisions in the more exposed group after the decision date adds a fixed multiple of itself to each column, whatever the lags: %s for the trimmed contrast, %s for the full contrast, %s for the trimmed trend deviation, %s for the full trend deviation, and %s for the equal-exposure change.\n" % (n(pt["did_trim"], 3), n(pt["did_full"], 3), n(pt["trend_trim"], 3), n(pt["trend_full"], 3), n(pt["eq_02_08"], 3)))
+    w("*Source.* `_records/timing_grid.csv` and `timing_grid.txt`, written by `ksr_22_timing_grid.py`.\n")
+    w("## S12. Replication\n")
     w("The deposit holds the scripts named in Table 3 of the article, the output files they write, the manuscript checker `submission/checks/ksr_empec_number_check.py`, the figure script `submission/figures_ksr_empec/build_figures.py`, and this builder. Scripts that read the application panel take its path as an argument, validate their sample against a known count before estimating, and write only into the repository folder. The estimation scripts use pyfixest 0.50.1 under Python 3.13; the sensitivity analysis uses HonestDiD 0.2.8 under R.\n")
     with open(OUT, "w", newline="") as f:
         f.write("\n".join(o).replace("\n", "\r\n") + "\r\n")
