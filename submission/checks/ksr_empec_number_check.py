@@ -361,7 +361,7 @@ LEDGER = LEDGER + [(a, a) for a in [
 ]]
 LEDGER = LEDGER + [(x, x) for x in ["rest on %s disposed applications; the event study on the same window uses %s" % (NAPP["trim"], NAPP["event"]), "rest on %s disposed applications on the trimmed window and %s on the full window" % (NAPP["trim"], NAPP["full"])]]
 assert "log sd 0.40; levels 0.79 and 0.71" in sim and "log standard deviation of 0.40, and the levels are 0.79 and 0.71" in open(MS, encoding="utf-8").read()
-EXEMPT = [r"github\.com/mobrien133/ksr-public-record-replication", r"doi\.org/10\.5281/zenodo\.25141460", r"orcid\.org/0009-0002-8028-843X", r"\(4\)\n", r"subclass G06Q", r"histories of 99 granted patents", r"441 F\.3d 977 \(Fed\. Cir\. 2006\)", r"\(2\)\n", r"\(3\)\n", r"equation \(3\)", r"\*α\*\(1\) − \*α\*\(0\)", r"Table S8", r"a 24-month horizon", r"a 36-month horizon", r"Fig\. 1 illustrates", r"\(1\)\n", r"\[DRAFT TO BE REWRITTEN[^]]*\]", r"\[PENDING K20 AND K21[^]]*\]"] + EXEMPT
+EXEMPT = [r"github\.com/mobrien133/ksr-public-record-replication", r"doi\.org/10\.5281/zenodo\.2514145[90]", r"orcid\.org/0009-0002-8028-843X", r"\(4\)\n", r"subclass G06Q", r"histories of 99 granted patents", r"441 F\.3d 977 \(Fed\. Cir\. 2006\)", r"\(2\)\n", r"\(3\)\n", r"equation \(3\)", r"\*α\*\(1\) − \*α\*\(0\)", r"Table S8", r"a 24-month horizon", r"a 36-month horizon", r"Fig\. 1 illustrates", r"\(1\)\n", r"\[DRAFT TO BE REWRITTEN[^]]*\]", r"\[PENDING K20 AND K21[^]]*\]"] + EXEMPT
 # ---- K13 dating audit ---------------------------------------------------------
 da = txt("_records", "dating_audit.txt")
 dsh = lambda k: one(r"share " + re.escape(k) + r"\s+([\d.]+)\s+([\d.]+)", da)
@@ -412,8 +412,8 @@ ri = {w: one(r"two-sided p ([\d.]+); the smallest attainable is ([\d.]+)", cw[w]
 assert ri["trimmed"][0] == ri["trimmed"][1]
 perm = lambda w, pair: float(one(r"exposed %s: ([+-][\d.]+)" % pair, cw[w]))
 act = {w: float(one(r"pyfixest ([+-][\d.]+) \(", cw[w])) for w in cw}
-assert abs(perm("full", "16\+36")) > abs(act["full"])
-assert all(abs(perm("trimmed", pr)) <= abs(act["trimmed"]) + 1e-12 for pr in ("16\+17", "16\+36", "16\+37", "17\+36", "17\+37"))
+assert abs(perm("full", r"16\+36")) > abs(act["full"])
+assert all(abs(perm("trimmed", pr)) <= abs(act["trimmed"]) + 1e-12 for pr in (r"16\+17", r"16\+36", r"16\+37", r"17\+36", r"17\+37"))
 LEDGER = LEDGER + [(a, a) for a in [
     "the fitted trend in the gap is %s per quarter (%s) under class clustering and %s (%s) under art-unit clustering" % (g4(sl[("uspc_class", "full")][0]), "%.4f" % sl[("uspc_class", "full")][1], g4(sl[("art_unit", "full")][0]), "%.4f" % sl[("art_unit", "full")][1]),
     "fall below it by %s and %s, three to four times the standard estimate" % (e3(dv[("uspc_class", "full")]), e3(dv[("art_unit", "full")])),
@@ -423,7 +423,7 @@ LEDGER = LEDGER + [(a, a) for a in [
     "the estimate of %s on the trimmed window has a standard error of %s and a *p*-value of %s on three degrees of freedom, and on the full window the *p*-value is %s" % (f3(act["trimmed"]), f3(cl["trimmed"][0]), "%.3f" % float(cl["trimmed"][2]), "%.3f" % float(cl["full"][2])),
     "enumerated over all {:,} draws, returns *p*-values of {} and {}".format(int(nvec[0]), "%.3f" % float(wb["trimmed"]), "%.3f" % float(wb["full"])),
     "its two-sided *p*-value of %s is the smallest that four centers allow" % ri["trimmed"][0],
-    "pairs Technology Center 1600 with 3600 against 1700 with 3700, which contrasts no difference in exposure, gives %s" % f3(perm("full", "16\+36"), True),
+    "pairs Technology Center 1600 with 3600 against 1700 with 3700, which contrasts no difference in exposure, gives %s" % f3(perm("full", r"16\+36"), True),
     "and the *p*-value is %s. Every other interval" % ri["full"][0],
 ]]
 
