@@ -361,7 +361,7 @@ LEDGER = LEDGER + [(a, a) for a in [
 ]]
 LEDGER = LEDGER + [(x, x) for x in ["rest on %s disposed applications; the event study on the same window uses %s" % (NAPP["trim"], NAPP["event"]), "rest on %s disposed applications on the trimmed window and %s on the full window" % (NAPP["trim"], NAPP["full"])]]
 assert "log sd 0.40; levels 0.79 and 0.71" in sim and "log standard deviation of 0.40, and the levels are 0.79 and 0.71" in open(MS, encoding="utf-8").read()
-EXEMPT = [r"github\.com/mobrien133/ksr-public-record-replication", r"doi\.org/10\.5281/zenodo\.2514145[90]", r"orcid\.org/0009-0002-8028-843X", r"\(4\)\n", r"subclass G06Q", r"histories of 99 granted patents", r"441 F\.3d 977 \(Fed\. Cir\. 2006\)", r"\(2\)\n", r"\(3\)\n", r"equation \(3\)", r"\*α\*\(1\) − \*α\*\(0\)", r"Table S8", r"a 24-month horizon", r"a 36-month horizon", r"Fig\. 1 illustrates", r"\(1\)\n", r"\[DRAFT TO BE REWRITTEN[^]]*\]", r"\[PENDING K20 AND K21[^]]*\]"] + EXEMPT
+EXEMPT = [r"P\.O\. Box 26170, Greensboro, NC 27402-6170", r"github\.com/mobrien133/ksr-public-record-replication", r"doi\.org/10\.5281/zenodo\.2514145[90]", r"orcid\.org/0009-0002-8028-843X", r"\(4\)\n", r"subclass G06Q", r"histories of 99 granted patents", r"441 F\.3d 977 \(Fed\. Cir\. 2006\)", r"\(2\)\n", r"\(3\)\n", r"equation \(3\)", r"\*α\*\(1\) − \*α\*\(0\)", r"Table S8", r"a 24-month horizon", r"a 36-month horizon", r"Fig\. 1 illustrates", r"\(1\)\n", r"\[DRAFT TO BE REWRITTEN[^]]*\]", r"\[PENDING K20 AND K21[^]]*\]"] + EXEMPT
 # ---- K13 dating audit ---------------------------------------------------------
 da = txt("_records", "dating_audit.txt")
 dsh = lambda k: one(r"share " + re.escape(k) + r"\s+([\d.]+)\s+([\d.]+)", da)

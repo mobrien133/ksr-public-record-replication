@@ -21,17 +21,19 @@ deposit. Section 3 gives the steps that rebuild the panel.
 Three steps need only this deposit and take under a minute each.
 
 ```
-python submission/checks/build_ksr_jlea_supplement.py
-python submission/figures_ksr_jlea/build_figures.py
+python submission/checks/build_ksr_empec_online_resource.py
+python submission/figures_ksr_empec/build_figures.py
 python KSR/ksr_18_simulation.py
 ```
 
-The first rebuilds the supplement from the output files, the second rebuilds Figures 1 to
-6, and the third reruns the simulation of Section 4 of the article (fixed seed). The figure
-files carry the numbering of the earlier version, in which the simulation is Figure 6; in
-the current version it is Figure 1 and the others move up by one. After
-running them, `git status` should report no changed file other than the PDF copies of the
-figures, which carry a creation date.
+The first rebuilds Online Resource 1 from the output files, the second rebuilds Figs. 1 to
+6 in the numbering of the current version, and the third reruns the simulation of Section 4
+of the article (fixed seed). After running them, `git status` should report no changed file
+other than the PDF copies of the figures, which carry a creation date. The builders for the
+earlier version, `submission/checks/build_ksr_jlea_supplement.py` and
+`submission/figures_ksr_jlea/build_figures.py`, remain; their figure files number the
+simulation Figure 6. `submission/checks/build_ksr_empec_word.py` assembles the Word files
+from the article's Markdown source and the figures, and runs once that source is added.
 
 `submission/checks/ksr_empec_number_check.py` derives each number in the current version
 from the output files and fails if the text and the files disagree. It reads the article's
